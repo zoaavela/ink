@@ -1,9 +1,10 @@
 import { DUOS, type InkSpec } from './palettes'
 import { FRAGMENT, VERTEX } from './shader'
 
-const SLOTS = 3
+const SLOTS = 2
 const TRANSITION_SECONDS = 0.6
 const RENDER_SCALE = 0.6
+const MAX_WIDTH = 1280
 const MAX_PIXELS = 600_000
 
 interface Layer {
@@ -116,6 +117,10 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
     resize(cssWidth, cssHeight) {
       let w = cssWidth * RENDER_SCALE
       let h = cssHeight * RENDER_SCALE
+      if (w > MAX_WIDTH) {
+        h *= MAX_WIDTH / w
+        w = MAX_WIDTH
+      }
       const over = (w * h) / MAX_PIXELS
       if (over > 1) {
         w /= Math.sqrt(over)

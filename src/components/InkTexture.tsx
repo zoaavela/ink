@@ -87,6 +87,7 @@ export default function InkTexture({ ink, className, children }: Props) {
     }
     document.addEventListener('visibilitychange', onVisibility)
 
+    // Contexte perdu : on arrête la boucle (preventDefault permet la restauration).
     const onLost = (event: Event) => {
       event.preventDefault()
       cancelAnimationFrame(raf)
@@ -97,6 +98,7 @@ export default function InkTexture({ ink, className, children }: Props) {
       renderer = createInkRenderer(canvas, inkRef.current)
       rendererRef.current = renderer
       if (renderer) {
+        setFallback(false)
         measure()
         schedule()
       } else setFallback(true)

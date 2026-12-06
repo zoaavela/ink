@@ -2,7 +2,7 @@ export const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
 
 /*
  * Un seul programme, six motifs. Chaque motif renvoie une intensité (0 = fond
- * clair, 1 = teinte moyenne, au-delà = teinte profonde). Jusqu'à trois motifs
+ * clair, 1 = teinte moyenne, au-delà = teinte profonde). Jusqu'à deux motifs
  * sont mélangés pendant une transition ; hors transition, un seul est calculé.
  * Le même calcul est porté en JavaScript dans scripts/ink-cpu.mjs pour les
  * images de partage : toute modification ici doit y être reportée.
@@ -15,12 +15,12 @@ precision mediump float;
 #endif
 uniform vec2 r;
 uniform float t;
-uniform float S[3];
-uniform float M[3];
-uniform float W[3];
-uniform vec3 L[3];
-uniform vec3 Mi[3];
-uniform vec3 D[3];
+uniform float S[2];
+uniform float M[2];
+uniform float W[2];
+uniform vec3 L[2];
+uniform vec3 Mi[2];
+uniform vec3 D[2];
 
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -126,7 +126,7 @@ void main(){
  vec2 p=gl_FragCoord.xy/r.y*2.6;
  vec3 c=vec3(0.);
  float gr=0.;
- for(int i=0;i<3;i++){
+ for(int i=0;i<2;i++){
   if(W[i]>0.){
    c+=W[i]*paint(ink(p,S[i],M[i]),L[i],Mi[i],D[i]);
    gr+=W[i]*(M[i]>4.5?.17:.09);
