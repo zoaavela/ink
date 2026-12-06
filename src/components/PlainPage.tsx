@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { BackIcon } from '@/components/icons'
-import IconLabel from '@/components/IconLabel'
 import { site } from '@/data/site'
 import styles from './PlainPage.module.css'
 
@@ -16,7 +14,7 @@ export default function PlainPage({ title, children }: Props) {
     <main>
       <div className={styles.bar}>
         <Link to="/" className={styles.barItem}>
-          <IconLabel icon={<BackIcon />}>Retour</IconLabel>
+          Retour
         </Link>
         <span className={styles.barItem}>{site.name}</span>
       </div>

@@ -1,5 +1,3 @@
-import IconLabel from '@/components/IconLabel'
-import { LinkedinIcon } from '@/components/icons'
 import PlainPage from '@/components/PlainPage'
 import { isFilled, site } from '@/data/site'
 
@@ -16,7 +14,7 @@ export default function Legal() {
         <br />
         {isFilled(site.linkedin) ? (
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-            <IconLabel icon={<LinkedinIcon />}>LinkedIn</IconLabel>
+            LinkedIn
           </a>
         ) : (
           site.linkedin

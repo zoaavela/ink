@@ -48,7 +48,6 @@
   --head-h: 60vh;
   --texture-h-mobile: 44vh;
   --head-h-mobile: 40vh;
-  --list-end: 40vh;
 
   /* Zones sûres (encoche, barre d'accueil) */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -68,7 +67,6 @@
     --head-h: 60svh;
     --texture-h-mobile: 44svh;
     --head-h-mobile: 40svh;
-    --list-end: 40svh;
   }
 }
 

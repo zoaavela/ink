@@ -103,33 +103,18 @@
   }
 
   .top {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-2);
-  }
-
-  .name {
-    min-width: 0;
+    gap: 0 var(--s-4);
   }
 
   .nav {
-    flex: none;
-    gap: 0;
+    gap: var(--s-4);
   }
 
   .nav a {
-    min-width: var(--touch);
     min-height: var(--touch);
-    justify-content: center;
-  }
-
-  /* L'icône du dernier lien s'aligne sur le bord du contenu. */
-  .nav a:last-child {
-    margin-right: calc(var(--s-4) * -1);
-  }
-
-  .list {
-    padding-bottom: var(--list-end);
+    font-size: var(--fs-14);
   }
 
   .info {

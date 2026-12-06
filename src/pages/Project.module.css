@@ -60,6 +60,12 @@
   gap: var(--s-6);
 }
 
+.links a {
+  text-decoration: underline;
+  text-underline-offset: var(--s-1);
+  text-decoration-thickness: 1px;
+}
+
 .pager {
   display: flex;
   justify-content: space-between;

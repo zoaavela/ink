@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import IconLabel from '@/components/IconLabel'
-import { CvIcon, GithubIcon, MailIcon } from '@/components/icons'
 import InkTexture from '@/components/InkTexture'
 import ProjectInfo from '@/components/ProjectInfo'
 import ProjectList from '@/components/ProjectList'
@@ -26,6 +24,7 @@ export default function Home() {
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
   const mobile = useMediaQuery(MOBILE_QUERY)
   const listRef = useRef<HTMLDivElement>(null)
+  const textureRef = useRef<HTMLElement>(null)
   const [current, setCurrent] = useState(() => initialIndex(location.state))
   const [shown, setShown] = useState(current)
   const [swapping, setSwapping] = useState(false)
@@ -48,7 +47,10 @@ export default function Home() {
   }
 
   // Sur téléphone, le projet courant suit le défilement.
-  useScrollSelect(mobile, listRef, select)
+  useScrollSelect(mobile, listRef, select, () => {
+    const textureBottom = textureRef.current?.getBoundingClientRect().bottom ?? 0
+    return textureBottom + (window.innerHeight - textureBottom) / 2
+  })
 
   // Au retour d'une page projet, la liste se replace sur ce projet.
   useEffect(() => {
@@ -72,28 +74,14 @@ export default function Home() {
         <div className={styles.top}>
           <h1 className={styles.name}>{site.name}</h1>
           <nav className={styles.nav} aria-label="Liens">
-            <a href={site.cv} aria-label="CV">
-              <IconLabel icon={<CvIcon />} collapse>
-                CV
-              </IconLabel>
-            </a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <IconLabel icon={<GithubIcon />} collapse>
-                GitHub
-              </IconLabel>
+            <a href={site.cv}>CV</a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer">
+              GitHub
             </a>
             {contactHref ? (
-              <a href={contactHref} aria-label="Contact">
-                <IconLabel icon={<MailIcon />} collapse>
-                  Contact
-                </IconLabel>
-              </a>
+              <a href={contactHref}>Contact</a>
             ) : (
-              <Link to="/mentions-legales" aria-label="Contact">
-                <IconLabel icon={<MailIcon />} collapse>
-                  Contact
-                </IconLabel>
-              </Link>
+              <Link to="/mentions-legales">Contact</Link>
             )}
           </nav>
         </div>
@@ -106,7 +94,7 @@ export default function Home() {
           <Link to="/mentions-legales">Mentions légales</Link>
         </footer>
       </section>
-      <section className={styles.right} aria-hidden="true">
+      <section className={styles.right} aria-hidden="true" ref={textureRef}>
         <InkTexture ink={project} />
       </section>
     </main>
