@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import ScrollToTop from '@/components/ScrollToTop'
 import { markHydrated } from '@/lib/hydration'
+import PageMeta from '@/components/PageMeta'
 import Home from '@/pages/Home'
+import Legal from '@/pages/Legal'
 import NotFound from '@/pages/NotFound'
 import Project from '@/pages/Project'
 
@@ -13,10 +15,12 @@ export default function App() {
 
   return (
     <>
+      <PageMeta />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projets/:slug" element={<Project />} />
+        <Route path="/mentions-legales" element={<Legal />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

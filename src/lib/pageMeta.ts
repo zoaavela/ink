@@ -1,0 +1,46 @@
+import { findProject } from '@/data/projects'
+import { site } from '@/data/site'
+
+export interface PageMeta {
+  title: string
+  description: string
+  /** Projet dont la texture sert d'image de partage, ou null pour l'image par défaut. */
+  imageSlug: string | null
+  index: boolean
+}
+
+export function getPageMeta(pathname: string): PageMeta {
+  const clean = pathname.replace(/\/+$/, '') || '/'
+  if (clean === '/') {
+    return {
+      title: `${site.name} | ${site.title}`,
+      description: site.description,
+      imageSlug: null,
+      index: true,
+    }
+  }
+  if (clean === '/mentions-legales') {
+    return {
+      title: `Mentions légales | ${site.name}`,
+      description: `Mentions légales du site de ${site.name}.`,
+      imageSlug: null,
+      index: true,
+    }
+  }
+  const match = clean.match(/^\/projets\/([^/]+)$/)
+  const project = match ? findProject(match[1]) : undefined
+  if (project) {
+    return {
+      title: `${project.title} | ${site.name}`,
+      description: project.summary,
+      imageSlug: project.slug,
+      index: true,
+    }
+  }
+  return {
+    title: `Page introuvable | ${site.name}`,
+    description: 'Cette adresse ne mène à aucune page.',
+    imageSlug: null,
+    index: false,
+  }
+}
