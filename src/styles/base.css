@@ -15,6 +15,18 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Tout le site s'affiche en minuscules : seule l'apparence change, les textes gardent leur casse. */
+body {
+  text-transform: lowercase;
+}
+
+button,
+input,
+select,
+textarea {
+  text-transform: inherit;
+}
+
 a,
 button {
   color: inherit;
