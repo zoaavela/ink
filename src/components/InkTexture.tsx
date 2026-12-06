@@ -11,6 +11,10 @@ interface Props {
   children?: ReactNode
 }
 
+/** Sous ce débit mesuré pendant les deux premières secondes, on garde l'image fixe. */
+const MIN_FPS = 30
+const MEASURE_MS = 2000
+
 const STILL_SIZES = '(max-width: 799.98px) 100vw, 60vw'
 
 /**
@@ -55,10 +59,24 @@ export default function InkTexture({ project, className, children }: Props) {
       let onScreen = true
       let dirty = true
       let revealed = false
+      let stopped = false
+      let measureFrom = 0
+      let frames = 0
+      let measured = reduced
 
       const measure = () => {
         renderer?.resize(frameEl.clientWidth, frameEl.clientHeight)
         dirty = true
+      }
+
+      // Abandon définitif : l'image fixe reste affichée, la boucle s'arrête.
+      const giveUp = () => {
+        stopped = true
+        cancelAnimationFrame(raf)
+        raf = 0
+        renderer?.dispose()
+        renderer = null
+        setReady(false)
       }
 
       const tick = (now: number) => {
@@ -71,6 +89,21 @@ export default function InkTexture({ project, className, children }: Props) {
         if (!revealed) {
           revealed = true
           setReady(true)
+        }
+        if (!measured) {
+          if (!measureFrom) {
+            measureFrom = now
+            frames = 0
+          }
+          frames++
+          const elapsed = now - measureFrom
+          if (elapsed >= MEASURE_MS) {
+            measured = true
+            if ((frames * 1000) / elapsed < MIN_FPS) {
+              giveUp()
+              return
+            }
+          }
         }
         schedule()
       }
@@ -86,7 +119,7 @@ export default function InkTexture({ project, className, children }: Props) {
       const init = async () => {
         try {
           const created = await createInkRenderer(canvas, projectRef.current)
-          if (disposed || !created) {
+          if (disposed || stopped || !created) {
             created?.dispose()
             return
           }
@@ -120,16 +153,35 @@ export default function InkTexture({ project, className, children }: Props) {
 
       const intersection = new IntersectionObserver((entries) => {
         onScreen = entries.some((e) => e.isIntersecting)
+        measureFrom = 0
         last = performance.now()
         schedule()
       })
       intersection.observe(frameEl)
 
       const onVisibility = () => {
+        measureFrom = 0
         last = performance.now()
         schedule()
       }
       document.addEventListener('visibilitychange', onVisibility)
+
+      // Contexte perdu : on arrête la boucle et l'image fixe reprend la place.
+      // Si le navigateur le restaure, WebGL repart.
+      const onLost = (event: Event) => {
+        event.preventDefault()
+        cancelAnimationFrame(raf)
+        raf = 0
+        renderer = null
+        revealed = false
+        measureFrom = 0
+        setReady(false)
+      }
+      const onRestored = () => {
+        if (!disposed && !stopped) void init()
+      }
+      canvas.addEventListener('webglcontextlost', onLost)
+      canvas.addEventListener('webglcontextrestored', onRestored)
 
       return () => {
         disposed = true
@@ -140,6 +192,8 @@ export default function InkTexture({ project, className, children }: Props) {
         resizeObserver.disconnect()
         intersection.disconnect()
         document.removeEventListener('visibilitychange', onVisibility)
+        canvas.removeEventListener('webglcontextlost', onLost)
+        canvas.removeEventListener('webglcontextrestored', onRestored)
         renderer?.dispose()
         renderer = null
         wakeRef.current = () => {}
