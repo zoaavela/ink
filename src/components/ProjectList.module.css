@@ -1,0 +1,35 @@
+.item {
+  border-top: 1px solid var(--rule);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--year-col);
+  align-items: center;
+  width: 100%;
+  min-height: var(--touch);
+  color: var(--sec);
+  transition: color var(--t-fast);
+}
+
+.row[aria-current='true'] {
+  color: var(--ink);
+}
+
+.title {
+  font-size: var(--fs-15);
+}
+
+.year {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.desc {
+  display: none;
+}

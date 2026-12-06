@@ -1,0 +1,27 @@
+.info {
+  margin-top: auto;
+  min-height: 96px;
+}
+
+.inner {
+  transition:
+    opacity var(--t-swap),
+    transform var(--t-swap);
+}
+
+.swap .inner {
+  opacity: 0;
+  transform: translateY(var(--s-1));
+}
+
+.text {
+  font-size: var(--fs-14);
+  color: var(--sec);
+  max-width: var(--measure-info);
+}
+
+.meta {
+  color: var(--mute);
+  font-size: var(--fs-13);
+  margin-top: var(--s-1);
+}
