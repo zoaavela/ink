@@ -3,12 +3,12 @@
  * Un champ resté entre crochets n'est jamais présenté comme un lien actif.
  */
 export const site = {
-  name: 'Prénom Nom',
+  name: 'Enzo',
   title: 'Portfolio, développement, data et DevOps',
   description:
     "Portfolio d'un étudiant en école d'ingénieur : projets en développement, data et DevOps.",
   email: '[adresse mail]',
-  linkedin: '[adresse du profil LinkedIn]',
+  linkedin: 'https://www.linkedin.com/in/abdienzo/',
   github: 'https://github.com/zoaavela',
   cv: '/cv.pdf',
 } as const
