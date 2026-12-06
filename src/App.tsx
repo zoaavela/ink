@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import TitleGlitch from '@/components/TitleGlitch'
 import ScrollToTop from '@/components/ScrollToTop'
 import { markHydrated } from '@/lib/hydration'
 import PageMeta from '@/components/PageMeta'
@@ -18,6 +19,7 @@ export default function App() {
   return (
     <>
       <PageMeta />
+      <TitleGlitch />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
