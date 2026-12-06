@@ -87,7 +87,7 @@ export default function Home() {
         </footer>
       </section>
       <section className={styles.right} aria-hidden="true">
-        <InkTexture ink={project} />
+        <InkTexture project={project} />
       </section>
       <div className={styles.blocks} ref={blocksRef}>
         <h2 className={styles.label}>Projets</h2>

@@ -1,22 +1,28 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Project } from '@/data/projects'
 import { createInkRenderer, type InkRenderer } from '@/lib/ink/renderer'
-import { DUOS, cssRgb, type InkSpec } from '@/lib/ink/palettes'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY } from '@/lib/useMediaQuery'
+import InkImage from './InkImage'
 import styles from './InkTexture.module.css'
 
 interface Props {
-  ink: InkSpec
+  project: Project
   className?: string
   children?: ReactNode
 }
 
-export default function InkTexture({ ink, className, children }: Props) {
+const STILL_SIZES = '(max-width: 799.98px) 100vw, 60vw'
+
+/**
+ * Texture d'encre : l'image fixe du projet s'affiche tout de suite, puis le canvas
+ * WebGL, initialisé après le premier affichage, apparaît en fondu par-dessus.
+ */
+export default function InkTexture({ project, className, children }: Props) {
   const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const rendererRef = useRef<InkRenderer | null>(null)
-  const inkRef = useRef(ink)
+  const projectRef = useRef(project)
   const wakeRef = useRef<() => void>(() => {})
-  const [fallback, setFallback] = useState(false)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     // Sous 800 px, l'interface affiche des images fixes : aucun contexte WebGL.
@@ -38,19 +44,17 @@ export default function InkTexture({ ink, className, children }: Props) {
       if (!frameEl || !canvas) return
 
       const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches
-      let renderer = createInkRenderer(canvas, inkRef.current)
-      rendererRef.current = renderer
-      if (!renderer) {
-        setFallback(true)
-        return
-      }
-      setFallback(false)
-
       const origin = performance.now()
+      let renderer: InkRenderer | null = null
+      let disposed = false
       let last = origin
       let raf = 0
+      let startFrame = 0
+      let idleHandle = 0
+      const hasIdle = typeof window.requestIdleCallback === 'function'
       let onScreen = true
       let dirty = true
+      let revealed = false
 
       const measure = () => {
         renderer?.resize(frameEl.clientWidth, frameEl.clientHeight)
@@ -64,6 +68,10 @@ export default function InkTexture({ ink, className, children }: Props) {
         last = now
         renderer.frame(reduced ? 0 : (now - origin) / 1000, dt)
         dirty = false
+        if (!revealed) {
+          revealed = true
+          setReady(true)
+        }
         schedule()
       }
 
@@ -74,9 +82,31 @@ export default function InkTexture({ ink, className, children }: Props) {
         raf = requestAnimationFrame(tick)
       }
 
+      // WebGL n'est initialisé qu'après le premier affichage, quand le navigateur est disponible.
+      const init = async () => {
+        try {
+          const created = await createInkRenderer(canvas, projectRef.current)
+          if (disposed || !created) {
+            created?.dispose()
+            return
+          }
+          renderer = created
+          measure()
+          schedule()
+        } catch {
+          // l'image fixe reste affichée
+        }
+      }
+      startFrame = requestAnimationFrame(() => {
+        if (hasIdle) {
+          idleHandle = window.requestIdleCallback(() => void init(), { timeout: 1500 })
+        } else {
+          idleHandle = window.setTimeout(() => void init(), 200)
+        }
+      })
+
       wakeRef.current = () => {
-        if (reduced) rendererRef.current?.setTarget(inkRef.current, true)
-        else rendererRef.current?.setTarget(inkRef.current, false)
+        renderer?.setTarget(projectRef.current, reduced)
         dirty = true
         last = performance.now()
         schedule()
@@ -101,55 +131,35 @@ export default function InkTexture({ ink, className, children }: Props) {
       }
       document.addEventListener('visibilitychange', onVisibility)
 
-      // Contexte perdu : on arrête la boucle (preventDefault permet la restauration).
-      const onLost = (event: Event) => {
-        event.preventDefault()
-        cancelAnimationFrame(raf)
-        raf = 0
-        renderer = null
-      }
-      const onRestored = () => {
-        renderer = createInkRenderer(canvas, inkRef.current)
-        rendererRef.current = renderer
-        if (renderer) {
-          setFallback(false)
-          measure()
-          schedule()
-        } else setFallback(true)
-      }
-      canvas.addEventListener('webglcontextlost', onLost)
-      canvas.addEventListener('webglcontextrestored', onRestored)
-
-      measure()
-      schedule()
-
       return () => {
+        disposed = true
+        cancelAnimationFrame(startFrame)
         cancelAnimationFrame(raf)
+        if (hasIdle) window.cancelIdleCallback(idleHandle)
+        else window.clearTimeout(idleHandle)
         resizeObserver.disconnect()
         intersection.disconnect()
         document.removeEventListener('visibilitychange', onVisibility)
-        canvas.removeEventListener('webglcontextlost', onLost)
-        canvas.removeEventListener('webglcontextrestored', onRestored)
         renderer?.dispose()
-        rendererRef.current = null
+        renderer = null
         wakeRef.current = () => {}
+        setReady(false)
       }
     }
   }, [])
 
   useEffect(() => {
-    inkRef.current = ink
+    projectRef.current = project
     wakeRef.current()
-  }, [ink.seed, ink.mode, ink.duo]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [project])
 
-  const light = cssRgb(DUOS[ink.duo].light)
   return (
     <div
       ref={frameRef}
-      className={[styles.frame, className ?? ''].join(' ').trim()}
-      style={{ backgroundColor: light }}
+      className={[styles.frame, ready ? styles.ready : '', className ?? ''].join(' ').trim()}
     >
-      <canvas ref={canvasRef} className={styles.canvas} hidden={fallback} />
+      <InkImage project={project} className={styles.still} sizes={STILL_SIZES} />
+      <canvas ref={canvasRef} className={styles.canvas} />
       <div className={styles.grain} aria-hidden="true" />
       {children}
     </div>

@@ -31,7 +31,7 @@ export default function Project() {
       <article>
         <div className={styles.head}>
           <div className={styles.texture} aria-hidden="true">
-            <InkTexture ink={project} />
+            <InkTexture project={project} />
           </div>
           <div className={styles.bar}>
             <Link to="/" state={back} className={styles.barItem}>

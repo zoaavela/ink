@@ -5,15 +5,29 @@
 }
 
 /* Le canvas est rendu à 60 % de la résolution et agrandi avec lissage. */
+/* L'image fixe remplit le cadre dès le premier affichage. */
+.frame .still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* Le canvas reste invisible jusqu'à sa première image, puis apparaît en fondu. */
 .canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   image-rendering: auto;
+  opacity: 0;
+  transition: opacity 400ms;
 }
 
-.canvas[hidden] {
-  display: none;
+.ready .canvas {
+  opacity: 1;
 }
 
 /*
@@ -26,9 +40,14 @@
   inset: 0;
   pointer-events: none;
   mix-blend-mode: multiply;
-  opacity: 0.4;
+  opacity: 0;
+  transition: opacity 400ms;
   background-size: 200px 200px;
   background-image:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='d' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='1' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .1 14 0 0 0 -9.9'/></filter><rect width='100%' height='100%' filter='url(%23d)'/></svg>"),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+.ready .grain {
+  opacity: 0.4;
 }

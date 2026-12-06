@@ -28,7 +28,17 @@ export interface InkRenderer {
   dispose(): void
 }
 
-export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): InkRenderer | null {
+const COMPLETION_STATUS_KHR = 0x91b1
+const COMPILE_TIMEOUT_MS = 8000
+
+/**
+ * Compile le shader sans bloquer le fil principal quand KHR_parallel_shader_compile
+ * est disponible. Renvoie null si WebGL est absent ou si la compilation échoue.
+ */
+export async function createInkRenderer(
+  canvas: HTMLCanvasElement,
+  initial: InkSpec,
+): Promise<InkRenderer | null> {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false })
   if (!gl) return null
 
@@ -37,7 +47,7 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
     if (!shader) return null
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
-    return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
+    return shader
   }
   const vs = compile(gl.VERTEX_SHADER, VERTEX)
   const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
@@ -46,7 +56,22 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
   gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+
+  if (gl.getExtension('KHR_parallel_shader_compile')) {
+    const deadline = performance.now() + COMPILE_TIMEOUT_MS
+    await new Promise<void>((resolve) => {
+      const poll = () => {
+        if (
+          gl.getProgramParameter(program, COMPLETION_STATUS_KHR) ||
+          performance.now() > deadline
+        ) {
+          resolve()
+        } else requestAnimationFrame(poll)
+      }
+      poll()
+    })
+  }
+  if (gl.isContextLost() || !gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
 
   const buffer = gl.createBuffer()
