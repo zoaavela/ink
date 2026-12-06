@@ -24,7 +24,11 @@ export default function ProjectList({ projects, current, onSelect }: Props) {
           >
             <span className={styles.title}>{project.title}</span>
             <span className={styles.year}>{project.year}</span>
-            <span className={styles.desc}>{project.summary}</span>
+            <span className={styles.desc}>
+              <span className={styles.descInner}>
+                <span className={styles.descText}>{project.summary}</span>
+              </span>
+            </span>
           </Link>
         </li>
       ))}

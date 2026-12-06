@@ -49,7 +49,8 @@ export default function Home() {
   // Sur téléphone, le projet courant suit le défilement.
   useScrollSelect(mobile, listRef, select, () => {
     const textureBottom = textureRef.current?.getBoundingClientRect().bottom ?? 0
-    return textureBottom + (window.innerHeight - textureBottom) / 2
+    // À 30 % de la zone visible sous la texture (voir `.list` dans Home.module.css).
+    return textureBottom + (window.innerHeight - textureBottom) * 0.3
   })
 
   // Au retour d'une page projet, la liste se replace sur ce projet.

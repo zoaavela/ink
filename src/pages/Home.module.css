@@ -97,15 +97,27 @@
     padding: 0;
   }
 
+  /* Pas d'ancrage de défilement : la hauteur de la ligne courante change sans décaler la page. */
+  .wrap {
+    overflow-anchor: none;
+  }
+
+  /* 16 px sous la texture, 24 px jusqu'à « Projets », 8 px jusqu'à la liste. */
   .left {
+    gap: var(--s-6);
     padding: var(--s-4) max(var(--s-4), var(--safe-right)) calc(var(--s-6) + var(--safe-bottom))
       max(var(--s-4), var(--safe-left));
   }
 
+  /* Le nom et les liens occupent une ligne ; la zone tactile des liens (48 px) déborde vers le bas. */
   .top {
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: 0 var(--s-4);
+  }
+
+  .name {
+    line-height: var(--s-5);
   }
 
   .nav {
@@ -113,8 +125,22 @@
   }
 
   .nav a {
+    align-items: flex-start;
     min-height: var(--touch);
+    margin-bottom: calc((var(--touch) - var(--s-5)) * -1);
     font-size: var(--fs-14);
+    line-height: var(--s-5);
+  }
+
+  /*
+   * Laisse la place de faire défiler chaque ligne jusqu'à la ligne de référence
+   * (30 % de la zone visible), y compris la dernière.
+   */
+  .list {
+    padding-bottom: max(
+      0px,
+      calc(0.7 * (var(--screen) - var(--texture-h-mobile)) - var(--list-tail))
+    );
   }
 
   .info {

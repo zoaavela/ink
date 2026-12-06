@@ -1,6 +1,7 @@
 /*
  * Port JavaScript du shader (src/lib/ink/shader.ts) pour produire les images de
- * partage au build, sans navigateur. Même formules, temps figé à 0.
+ * partage au build, sans navigateur. Même formules, temps figé à 0. Le grain et la poussière, en surcouche CSS sur le site,
+ * sont ajoutés ici directement à l'image.
  * Les résultats de sin() diffèrent légèrement entre processeur et carte
  * graphique : la composition est la même, pas le détail du bruit.
  * Toute modification du shader doit être reportée ici.
@@ -16,7 +17,17 @@ const smoothstep = (a, b, x) => {
 }
 const len = (x, y) => Math.hypot(x, y)
 
-const h = (x, y) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453)
+/* Hash sans sinus (Dave Hoskins), identique à celui du shader. */
+const h = (x, y) => {
+  let a = fract(x * 0.1031)
+  let b = fract(y * 0.1031)
+  let c = a
+  const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33)
+  a += d
+  b += d
+  c += d
+  return fract((a + b) * c)
+}
 
 function n(x, y) {
   const ix = Math.floor(x)

@@ -1,7 +1,3 @@
-.item {
-  border-top: 1px solid var(--rule);
-}
-
 .item:last-child {
   border-bottom: 1px solid var(--rule);
 }
@@ -12,6 +8,7 @@
   align-items: center;
   width: 100%;
   min-height: var(--touch);
+  border-top: 1px solid var(--rule);
   color: var(--sec);
   transition: color var(--t-fast);
   -webkit-tap-highlight-color: transparent;
@@ -38,35 +35,50 @@
 }
 
 @media (max-width: 799.98px) {
+  /* Lignes fermées : 48 px exactement (47 px de contenu et 1 px de filet). */
   .title,
   .year {
-    font-size: var(--fs-16);
     display: flex;
     align-items: center;
-    min-height: var(--touch);
+    min-height: calc(var(--touch) - 1px);
+    font-size: var(--fs-16);
   }
 
   .year {
     justify-content: flex-end;
   }
 
-  /* La place de la description est réservée à toutes les lignes : rien ne bouge au défilement. */
+  /* La description n'occupe de la place que pour le projet courant. */
   .desc {
-    display: block;
+    display: grid;
     grid-column: 1 / -1;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--t-swap);
+  }
+
+  .row[aria-current='true'] .desc {
+    grid-template-rows: 1fr;
+  }
+
+  .descInner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s var(--t-swap);
+  }
+
+  .row[aria-current='true'] .descInner {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .descText {
+    display: block;
     padding-bottom: var(--s-2);
     font-size: var(--fs-16);
     color: var(--sec);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity var(--t-fast);
-  }
-
-  .row[aria-current='true'] .desc {
-    visibility: visible;
-    opacity: 1;
   }
 }

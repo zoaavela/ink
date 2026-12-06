@@ -131,10 +131,11 @@ export default function InkTexture({ ink, className, children }: Props) {
   return (
     <div
       ref={frameRef}
-      className={[styles.frame, fallback ? styles.fallback : '', className ?? ''].join(' ').trim()}
+      className={[styles.frame, className ?? ''].join(' ').trim()}
       style={{ backgroundColor: light }}
     >
       <canvas ref={canvasRef} className={styles.canvas} hidden={fallback} />
+      <div className={styles.grain} aria-hidden="true" />
       {children}
     </div>
   )

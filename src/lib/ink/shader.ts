@@ -4,6 +4,8 @@ export const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
  * Un seul programme, six motifs. Chaque motif renvoie une intensité (0 = fond
  * clair, 1 = teinte moyenne, au-delà = teinte profonde). Jusqu'à deux motifs
  * sont mélangés pendant une transition ; hors transition, un seul est calculé.
+ * Le grain et la poussière ne sont pas calculés ici : ils sont en surcouche CSS.
+ * Le hash est sans sinus (Dave Hoskins), stable en mediump comme en highp.
  * Le même calcul est porté en JavaScript dans scripts/ink-cpu.mjs pour les
  * images de partage : toute modification ici doit y être reportée.
  */
@@ -22,7 +24,7 @@ uniform vec3 L[2];
 uniform vec3 Mi[2];
 uniform vec3 D[2];
 
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
 float fc(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v*1.14;}
@@ -125,17 +127,11 @@ vec3 paint(float v,vec3 l,vec3 m,vec3 d){
 void main(){
  vec2 p=gl_FragCoord.xy/r.y*2.6;
  vec3 c=vec3(0.);
- float gr=0.;
  for(int i=0;i<2;i++){
   if(W[i]>0.){
    c+=W[i]*paint(ink(p,S[i],M[i]),L[i],Mi[i],D[i]);
-   gr+=W[i]*(M[i]>4.5?.17:.09);
   }
  }
- float g=h(gl_FragCoord.xy+floor(t*12.)*7.);
- c+=(g-.5)*gr;
- float d=h(floor(gl_FragCoord.xy/2.)+3.);
- c=mix(c,c*.78,step(.985,d)*.6);
  gl_FragColor=vec4(c,1.);
 }
 `
