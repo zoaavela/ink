@@ -33,3 +33,36 @@
 .desc {
   display: none;
 }
+
+@media (max-width: 799.98px) {
+  .title,
+  .year {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch);
+  }
+
+  .year {
+    justify-content: flex-end;
+  }
+
+  /* La place de la description est réservée à toutes les lignes : rien ne bouge au défilement. */
+  .desc {
+    display: block;
+    grid-column: 1 / -1;
+    padding-bottom: var(--s-3);
+    font-size: var(--fs-14);
+    color: var(--sec);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--t-fast);
+  }
+
+  .row[aria-current='true'] .desc {
+    visibility: visible;
+    opacity: 1;
+  }
+}

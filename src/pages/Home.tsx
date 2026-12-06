@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import InkTexture from '@/components/InkTexture'
 import ProjectInfo from '@/components/ProjectInfo'
@@ -7,10 +7,12 @@ import { findIndex, projects } from '@/data/projects'
 import { isFilled, site } from '@/data/site'
 import { isHydrated } from '@/lib/hydration'
 import { readHomeState } from '@/lib/navigation'
-import { REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
+import { MOBILE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
+import { useScrollSelect } from '@/lib/useScrollSelect'
 import styles from './Home.module.css'
 
 const SWAP_DELAY = 120
+const ignore = () => {}
 
 function initialIndex(state: unknown): number {
   if (!isHydrated()) return 0
@@ -20,6 +22,8 @@ function initialIndex(state: unknown): number {
 export default function Home() {
   const location = useLocation()
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
+  const mobile = useMediaQuery(MOBILE_QUERY)
+  const listRef = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(() => initialIndex(location.state))
   const [shown, setShown] = useState(current)
   const [swapping, setSwapping] = useState(false)
@@ -40,6 +44,19 @@ export default function Home() {
       reduced ? 0 : SWAP_DELAY,
     )
   }
+
+  // Sur téléphone, le projet courant suit le défilement.
+  useScrollSelect(mobile, listRef, select)
+
+  // Au retour d'une page projet, la liste se replace sur ce projet.
+  useEffect(() => {
+    if (!window.matchMedia(MOBILE_QUERY).matches) return
+    const index = findIndex(readHomeState(location.state) ?? undefined)
+    const row = listRef.current?.querySelector<HTMLElement>(`[data-index="${index}"]`)
+    if (!row) return
+    const box = row.getBoundingClientRect()
+    window.scrollTo(0, box.top + window.scrollY + box.height / 2 - window.innerHeight / 2)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const project = projects[current] ?? projects[0]
   const infoProject = projects[shown] ?? projects[0]
@@ -64,11 +81,11 @@ export default function Home() {
             )}
           </nav>
         </div>
-        <div className={styles.list}>
+        <div className={styles.list} ref={listRef}>
           <h2 className={styles.label}>Projets</h2>
-          <ProjectList projects={projects} current={current} onSelect={select} />
+          <ProjectList projects={projects} current={current} onSelect={mobile ? ignore : select} />
         </div>
-        <ProjectInfo project={infoProject} swapping={swapping} />
+        <ProjectInfo project={infoProject} swapping={swapping} className={styles.info} />
         <footer className={styles.footer}>
           <Link to="/mentions-legales">Mentions légales</Link>
         </footer>
