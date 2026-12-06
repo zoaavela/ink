@@ -24,6 +24,10 @@
   mix-blend-mode: difference;
 }
 
+.image {
+  display: none;
+}
+
 .body {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -106,13 +110,29 @@
 }
 
 @media (max-width: 799.98px) {
+  /* Téléphone : barre simple, texture fixe 4:3 dans les marges, puis le contenu. */
+  .head {
+    height: auto;
+  }
+
+  .texture {
+    display: none;
+  }
+
   .bar {
-    padding: calc(var(--s-4) + var(--safe-top)) max(var(--s-4), var(--safe-right)) 0
-      max(var(--s-4), var(--safe-left));
+    position: static;
+    padding: var(--safe-top) max(var(--s-4), var(--safe-right)) 0 max(var(--s-4), var(--safe-left));
   }
 
   .barItem {
     min-height: var(--touch);
+    color: var(--ink);
+    mix-blend-mode: normal;
+  }
+
+  .image {
+    display: block;
+    padding: 0 max(var(--s-4), var(--safe-right)) 0 max(var(--s-4), var(--safe-left));
   }
 
   .body {

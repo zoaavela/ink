@@ -72,6 +72,11 @@
   padding: var(--s-3) var(--s-3) var(--s-3) 0;
 }
 
+/* La liste de blocs n'existe que sur téléphone. */
+.blocks {
+  display: none;
+}
+
 @media (min-width: 800px) and (max-width: 1100px) {
   .wrap {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -84,14 +89,13 @@
 
 @media (max-width: 799.98px) {
   /*
-   * Ordre : en-tête, texture (panneau encadré), liste. Le conteneur de gauche
-   * disparaît de la mise en page pour que ses blocs se rangent avec la texture.
-   * Pas d'ancrage de défilement : la ligne courante change de hauteur sans décaler la page.
+   * Interface téléphone : en-tête, puis une suite verticale de blocs avec texture
+   * fixe. Rien de collé, tout défile. Le conteneur de gauche disparaît de la mise
+   * en page pour que l'en-tête et le pied de page se rangent avec les blocs.
    */
   .wrap {
     display: flex;
     flex-direction: column;
-    overflow-anchor: none;
     padding: 0 max(var(--s-4), var(--safe-right)) calc(var(--s-6) + var(--safe-bottom))
       max(var(--s-4), var(--safe-left));
   }
@@ -118,35 +122,21 @@
     font-size: var(--fs-14);
   }
 
-  /* La texture reste collée à 16 px du haut ; la bande de papier masque la liste qui passe derrière. */
+  .list,
+  .info,
   .right {
-    order: 1;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    height: calc(var(--texture-h-mobile) + var(--s-4));
-    padding: var(--s-4) 0 0;
-    background: var(--paper);
-  }
-
-  .list {
-    order: 2;
-    margin-top: var(--s-6);
-    /* Laisse chaque ligne remonter jusqu'à la ligne de référence, la dernière comprise. */
-    padding-bottom: max(
-      0px,
-      calc(var(--screen) - var(--texture-h-mobile) - var(--list-gap) - var(--list-tail))
-    );
-  }
-
-  .info {
-    order: 3;
     display: none;
   }
 
-  .footer {
-    order: 4;
+  .blocks {
+    order: 1;
+    display: block;
     margin-top: var(--s-6);
+  }
+
+  .footer {
+    order: 2;
+    margin-top: var(--s-10);
   }
 
   .footer a {

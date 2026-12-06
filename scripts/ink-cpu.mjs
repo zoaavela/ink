@@ -190,12 +190,12 @@ function cellules(px, py, s) {
 const MODES = [taches, marbrures, pelage, spirale, fleur, cellules]
 
 /** Rend un motif en RGB (3 octets par pixel, première ligne en haut). */
-export function renderInk({ seed, mode }, duo, width, height) {
+export function renderInk({ seed, mode }, duo, width, height, scale = 0.6) {
   const out = new Uint8Array(width * height * 3)
   const fn = MODES[mode]
   const grain = mode === 5 ? 0.17 : 0.09
-  // Même densité que le site : 2,6 unités pour 880 px à l'écran, rendu à 60 %.
-  const units = 2.6 / (880 * 0.6)
+  // Même densité que le site : 2,6 unités pour 880 px à l'écran. `scale` = pixels de l'image par pixel d'écran.
+  const units = 2.6 / (880 * scale)
   for (let row = 0; row < height; row++) {
     const fy = height - 1 - row + 0.5
     for (let x = 0; x < width; x++) {

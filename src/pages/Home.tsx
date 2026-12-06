@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import InkTexture from '@/components/InkTexture'
+import ProjectBlocks from '@/components/ProjectBlocks'
 import ProjectInfo from '@/components/ProjectInfo'
 import ProjectList from '@/components/ProjectList'
 import { findIndex, projects } from '@/data/projects'
@@ -8,11 +9,9 @@ import { isFilled, site } from '@/data/site'
 import { isHydrated } from '@/lib/hydration'
 import { readHomeState } from '@/lib/navigation'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
-import { useScrollSelect } from '@/lib/useScrollSelect'
 import styles from './Home.module.css'
 
 const SWAP_DELAY = 120
-const ignore = () => {}
 
 function initialIndex(state: unknown): number {
   if (!isHydrated()) return 0
@@ -22,14 +21,14 @@ function initialIndex(state: unknown): number {
 export default function Home() {
   const location = useLocation()
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
-  const mobile = useMediaQuery(MOBILE_QUERY)
-  const listRef = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(() => initialIndex(location.state))
   const [shown, setShown] = useState(current)
   const [swapping, setSwapping] = useState(false)
   const currentRef = useRef(current)
   const timer = useRef<number>(0)
+  const blocksRef = useRef<HTMLDivElement>(null)
 
+  // Ordinateur : le survol et le focus changent le projet courant.
   const select = (index: number) => {
     if (index === currentRef.current) return
     currentRef.current = index
@@ -45,22 +44,14 @@ export default function Home() {
     )
   }
 
-  // Sur téléphone, le projet courant suit le défilement.
-  useScrollSelect(mobile, listRef, select, () => {
-    // Ligne de référence : le centre de la première ligne fermée, à l'ouverture de la page.
-    const first = listRef.current?.querySelector<HTMLElement>('[data-index]')
-    if (!first) return window.innerHeight / 2
-    return first.getBoundingClientRect().top + window.scrollY + first.offsetHeight / 2
-  })
-
-  // Au retour d'une page projet, la liste se replace sur ce projet.
+  // Téléphone : au retour d'une page projet, la liste se replace sur son bloc.
   useEffect(() => {
     if (!window.matchMedia(MOBILE_QUERY).matches) return
-    const index = findIndex(readHomeState(location.state) ?? undefined)
-    const row = listRef.current?.querySelector<HTMLElement>(`[data-index="${index}"]`)
-    if (!row) return
-    const box = row.getBoundingClientRect()
-    window.scrollTo(0, box.top + window.scrollY + box.height / 2 - window.innerHeight / 2)
+    const slug = readHomeState(location.state)
+    const block = slug
+      ? blocksRef.current?.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`)
+      : null
+    if (block) window.scrollTo(0, block.getBoundingClientRect().top + window.scrollY - 16)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const project = projects[current] ?? projects[0]
@@ -86,9 +77,9 @@ export default function Home() {
             )}
           </nav>
         </div>
-        <div className={styles.list} ref={listRef}>
+        <div className={styles.list}>
           <h2 className={styles.label}>Projets</h2>
-          <ProjectList projects={projects} current={current} onSelect={mobile ? ignore : select} />
+          <ProjectList projects={projects} current={current} onSelect={select} />
         </div>
         <ProjectInfo project={infoProject} swapping={swapping} className={styles.info} />
         <footer className={styles.footer}>
@@ -98,6 +89,10 @@ export default function Home() {
       <section className={styles.right} aria-hidden="true">
         <InkTexture ink={project} />
       </section>
+      <div className={styles.blocks} ref={blocksRef}>
+        <h2 className={styles.label}>Projets</h2>
+        <ProjectBlocks projects={projects} />
+      </div>
     </main>
   )
 }

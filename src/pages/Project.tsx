@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import InkImage from '@/components/InkImage'
 import InkTexture from '@/components/InkTexture'
 import KeyValue from '@/components/KeyValue'
 import { findIndex, projects } from '@/data/projects'
@@ -38,6 +39,9 @@ export default function Project() {
             </Link>
             <span className={styles.barItem}>{site.name}</span>
           </div>
+        </div>
+        <div className={styles.image}>
+          <InkImage project={project} />
         </div>
         <div className={styles.body}>
           <div>

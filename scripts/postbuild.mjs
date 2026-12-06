@@ -8,6 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { renderInk, upscale } from './ink-cpu.mjs'
+import { IMAGE_WIDTHS, inkWebp } from './ink-images.mjs'
 import { encodePng } from './png.mjs'
 
 try {
@@ -49,6 +50,14 @@ async function shareImage(name, project) {
   const rgb = renderInk(project, DUOS[project.duo], OG_WIDTH, OG_HEIGHT)
   const big = upscale(rgb, OG_WIDTH, OG_HEIGHT, 2)
   await write(`og/${name}.png`, encodePng(OG_WIDTH * 2, OG_HEIGHT * 2, big))
+}
+for (const project of projects) {
+  for (const width of IMAGE_WIDTHS) {
+    await write(
+      `img/${project.slug}-${width}.webp`,
+      await inkWebp(project, DUOS[project.duo], width),
+    )
+  }
 }
 await shareImage('accueil', projects[0])
 for (const project of projects) await shareImage(project.slug, project)

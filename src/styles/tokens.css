@@ -18,6 +18,7 @@
   --fs-14: 14px;
   --fs-15: 15px;
   --fs-16: 16px;
+  --fs-17: 17px;
   --fs-20: 20px;
   --fs-28: 28px;
   --fs-36: 36px;
@@ -45,11 +46,7 @@
   --measure-text: 560px;
   --measure-who: 320px;
   --screen: 100vh;
-  --list-tail: 120px;
-  --list-gap: 138px;
   --head-h: 60vh;
-  --texture-h-mobile: 34vh;
-  --head-h-mobile: 40vh;
 
   /* Zones sûres (encoche, barre d'accueil) */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -67,30 +64,12 @@
   :root {
     --screen: 100svh;
     --head-h: 60svh;
-    --texture-h-mobile: 34svh;
-    --head-h-mobile: 40svh;
   }
 }
 
 @media (max-width: 799.98px) {
   :root {
-    --head-h: var(--head-h-mobile);
     --touch: 48px;
     --year-col: 48px;
-  }
-}
-
-/* Téléphone en paysage : la texture laisse plus de place à la liste. */
-@media (max-width: 799.98px) and (orientation: landscape) {
-  :root {
-    --head-h-mobile: 50vh;
-  }
-}
-
-@supports (height: 1svh) {
-  @media (max-width: 799.98px) and (orientation: landscape) {
-    :root {
-      --head-h-mobile: 50svh;
-    }
   }
 }
