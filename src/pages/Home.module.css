@@ -54,6 +54,15 @@
   color: var(--mute);
 }
 
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nav-h);
+  margin-top: var(--s-2);
+  font-size: var(--fs-12);
+  color: var(--mute);
+}
+
 .footer {
   font-size: var(--fs-12);
   color: var(--mute);
@@ -132,6 +141,12 @@
     order: 1;
     display: block;
     margin-top: var(--s-6);
+  }
+
+  .all {
+    min-height: var(--touch);
+    margin-top: var(--s-4);
+    font-size: var(--fs-14);
   }
 
   .footer {

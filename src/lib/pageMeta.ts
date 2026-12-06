@@ -27,6 +27,14 @@ export function getPageMeta(pathname: string): PageMeta {
       index: true,
     }
   }
+  if (clean === '/archives') {
+    return {
+      title: `Archives | ${site.name}`,
+      description: `Tous les projets de ${site.name}, du plus récent au plus ancien.`,
+      imageSlug: null,
+      index: true,
+    }
+  }
   const match = clean.match(/^\/projets\/([^/]+)$/)
   const project = match ? findProject(match[1]) : undefined
   if (project) {

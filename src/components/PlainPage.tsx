@@ -6,10 +6,12 @@ import styles from './PlainPage.module.css'
 interface Props {
   title: string
   children: ReactNode
+  /** Contenu plus large que la mesure de lecture (tableaux). */
+  wide?: boolean
 }
 
 /** Page de texte sans texture : 404 et mentions légales. */
-export default function PlainPage({ title, children }: Props) {
+export default function PlainPage({ title, children, wide }: Props) {
   return (
     <main>
       <div className={styles.bar}>
@@ -20,7 +22,7 @@ export default function PlainPage({ title, children }: Props) {
       </div>
       <div className={styles.body}>
         <h1 className={styles.title}>{title}</h1>
-        <div className={styles.text}>{children}</div>
+        <div className={`${styles.text} ${wide ? styles.wide : ''}`}>{children}</div>
       </div>
     </main>
   )

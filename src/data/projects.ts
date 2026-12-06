@@ -8,6 +8,7 @@ import type { DuoName, ModeIndex } from '@/lib/ink/palettes'
  * Motifs (mode) : 0 taches, 1 marbrures, 2 pelage, 3 spirale, 4 fleur, 5 cellules.
  * Duos : bordeaux, turquoise, rouge, rose.
  * Deux projets voisins dans la liste doivent avoir un motif et un duo différents.
+ * `selection: true` : le projet est affiché sur l'accueil ; les autres restent dans /archives.
  * Quand le vrai contenu est écrit, supprimer `exemple: true`.
  */
 export interface Project {
@@ -27,6 +28,8 @@ export interface Project {
   learned: string
   demoUrl?: string
   codeUrl?: string
+  /** Affiché sur l'accueil. Tous les projets figurent dans /archives. */
+  selection: boolean
   seed: number
   mode: ModeIndex
   duo: DuoName
@@ -49,6 +52,7 @@ export const projects: Project[] = [
       "Ma première vraie utilisation de Symfony, sur un projet de cette taille. Il s'est montré bien adapté pour construire une API sécurisée dans un délai court.",
     demoUrl: 'https://v1sion.pages.dev/',
     codeUrl: 'https://github.com/zoaavela/vision',
+    selection: true,
     seed: 3.1,
     mode: 0,
     duo: 'bordeaux',
@@ -68,6 +72,7 @@ export const projects: Project[] = [
       "Aligner les points d'interaction sur les bonnes parties du modèle demande de travailler avec la modélisation dès le départ, pas après. Et une carte, même sans back-end, exige des données géographiques vérifiées, surtout pour une région aux frontières sensibles.",
     demoUrl: 'https://tibet-art.pages.dev/',
     codeUrl: 'https://github.com/zoaavela/tibet',
+    selection: true,
     seed: 7.4,
     mode: 3,
     duo: 'turquoise',
@@ -86,6 +91,7 @@ export const projects: Project[] = [
     learned:
       "La vitesse vient souvent de ce qu'on n'importe pas. Seulement la bibliothèque standard et des expressions régulières compilées.",
     codeUrl: 'https://github.com/zoaavela/logCleaner',
+    selection: true,
     seed: 11.8,
     mode: 5,
     duo: 'rose',
@@ -105,6 +111,7 @@ export const projects: Project[] = [
       "Séparer les phases, le contenu d'abord, l'intégration ensuite. Un web documentaire tient autant à son contenu qu'à son code.",
     demoUrl: 'https://zoaavela.github.io/webDocumentary/',
     codeUrl: 'https://github.com/zoaavela/webDocumentary',
+    selection: true,
     seed: 15.2,
     mode: 2,
     duo: 'rouge',
@@ -123,6 +130,7 @@ export const projects: Project[] = [
       'Bootstrap accélère, à condition de savoir quand le surcharger pour garder son propre design.',
     demoUrl: 'https://zoaavela.github.io/airclubWebsite/',
     codeUrl: 'https://github.com/zoaavela/airclubWebsite',
+    selection: true,
     seed: 19.6,
     mode: 1,
     duo: 'turquoise',
@@ -142,6 +150,7 @@ export const projects: Project[] = [
       "Rester en JavaScript natif m'a obligé à comprendre le DOM, les événements et le CSS. Tout le reste est devenu plus simple ensuite.",
     demoUrl: 'https://zoaavela.github.io/travelAgencyWebsite/',
     codeUrl: 'https://github.com/zoaavela/travelAgencyWebsite',
+    selection: true,
     seed: 24.3,
     mode: 4,
     duo: 'rose',

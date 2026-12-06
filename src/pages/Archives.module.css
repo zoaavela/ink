@@ -1,0 +1,146 @@
+.filters {
+  display: flex;
+  gap: var(--s-5);
+  margin-bottom: var(--s-4);
+}
+
+.filter {
+  min-height: var(--nav-h);
+  color: var(--sec);
+  transition: color var(--t-fast);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: var(--s-1);
+  text-decoration-thickness: 1px;
+}
+
+@media (hover: hover) {
+  .filter:hover {
+    color: var(--ink);
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-14);
+}
+
+.head th {
+  padding: var(--s-1) var(--s-3) var(--s-1) 0;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-regular);
+  color: var(--mute);
+  text-align: left;
+}
+
+.row {
+  position: relative;
+  border-top: 1px solid var(--rule);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row td {
+  min-height: var(--touch);
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+  vertical-align: baseline;
+  color: var(--sec);
+}
+
+.title {
+  font-size: var(--fs-15);
+}
+
+.rowLink {
+  color: var(--ink);
+}
+
+/* Toute la ligne mène à la page du projet ; les liens démo et code passent au-dessus. */
+.rowLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  display: flex;
+  gap: var(--s-4);
+}
+
+.links a {
+  position: relative;
+  z-index: 1;
+  text-decoration: underline;
+  text-underline-offset: var(--s-1);
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 799.98px) {
+  .filter {
+    min-height: var(--touch);
+  }
+
+  .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Une colonne : titre et année, puis catégorie et liens. */
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-4);
+    padding: var(--s-3) 0;
+  }
+
+  .row td {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .title {
+    grid-column: 1;
+    font-size: var(--fs-17);
+  }
+
+  .year {
+    grid-column: 2;
+    text-align: right;
+    color: var(--mute);
+  }
+
+  .category {
+    grid-column: 1;
+    margin-top: var(--s-1);
+  }
+
+  .links {
+    grid-column: 2;
+    margin-top: var(--s-1);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    margin-block: calc((var(--touch) - var(--s-5)) / -2);
+  }
+}

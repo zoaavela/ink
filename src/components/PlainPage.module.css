@@ -31,6 +31,10 @@
   line-height: 1.6;
 }
 
+.wide {
+  max-width: none;
+}
+
 .text h2 {
   margin-bottom: var(--s-1);
   font-size: var(--fs-12);
