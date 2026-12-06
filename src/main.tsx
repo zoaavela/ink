@@ -4,13 +4,16 @@ import { BrowserRouter } from 'react-router-dom'
 import '@/styles/tokens.css'
 import '@/styles/base.css'
 import App from '@/App'
+import { PreviewsContext, readPreviews } from '@/lib/previews'
 
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <PreviewsContext.Provider value={readPreviews()}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </PreviewsContext.Provider>
   </StrictMode>
 )
 

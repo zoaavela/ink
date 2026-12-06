@@ -41,7 +41,7 @@ export default function Project() {
           </div>
         </div>
         <div className={styles.image}>
-          <InkImage project={project} />
+          <InkImage project={project} priority />
         </div>
         <div className={styles.body}>
           <div>

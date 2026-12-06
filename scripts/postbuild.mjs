@@ -8,7 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { renderInk, upscale } from './ink-cpu.mjs'
-import { IMAGE_WIDTHS, inkWebp } from './ink-images.mjs'
+import { IMAGE_WIDTHS, inkPreview, inkWebp } from './ink-images.mjs'
 import { encodePng } from './png.mjs'
 
 try {
@@ -24,6 +24,9 @@ const warnings = []
 if (!siteUrl) warnings.push('SITE_URL absent : pas de canonical, og:url ni sitemap.xml')
 if (!analyticsSrc || !analyticsDomain)
   warnings.push("ANALYTICS_SRC ou ANALYTICS_DOMAIN absent : pas de mesure d'audience")
+
+/** Identique à STILL_SIZES de src/components/InkTexture.tsx. */
+const STILL_SIZES = '(max-width: 799.98px) calc(100vw - 32px), 60vw'
 
 const dist = path.resolve('dist')
 const ssr = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
@@ -59,6 +62,12 @@ for (const project of projects) {
     )
   }
 }
+// Aperçus flous de 24 px, intégrés au HTML (flou immédiat avant l'image fixe)
+const previews = {}
+for (const project of projects)
+  previews[project.slug] = await inkPreview(project, DUOS[project.duo])
+const previewsJson = JSON.stringify(previews).replace(/</g, '\\u003c')
+
 await shareImage('accueil', projects[0])
 for (const project of projects) await shareImage(project.slug, project)
 
@@ -85,6 +94,18 @@ function headTags(pathname) {
     '<meta name="twitter:card" content="summary_large_image" />',
   )
   if (url && meta.index) tags.push(`<meta property="og:url" content="${escapeAttr(url)}" />`)
+  // Image fixe de la texture affichée au chargement : préchargée en priorité.
+  const stillSlug =
+    pathname === '/'
+      ? projects.find((p) => p.selection)?.slug
+      : pathname.match(/^\/projets\/([^/]+)$/)?.[1]
+  if (stillSlug && projects.some((p) => p.slug === stillSlug)) {
+    const base = `/img/${stillSlug}`
+    tags.push(
+      `<link rel="preload" as="image" type="image/webp" href="${base}-480.webp" imagesrcset="${base}-480.webp 480w, ${base}-960.webp 960w" imagesizes="${STILL_SIZES}" fetchpriority="high" />`,
+    )
+  }
+  tags.push(`<script type="application/json" id="ink-previews">${previewsJson}</script>`)
   if (analyticsSrc && analyticsDomain)
     tags.push(
       `<script defer data-domain="${escapeAttr(analyticsDomain)}" src="${escapeAttr(analyticsSrc)}"></script>`,
@@ -100,7 +121,7 @@ for (const route of listRoutes()) {
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
     .replace(/<meta name="description"[^>]*>\s*/, '')
     .replace('</head>', `    ${headTags(route.path)}\n  </head>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${render(route.path)}</div>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${render(route.path, previews)}</div>`)
   await write(route.file, html)
   console.log(`pré-rendu ${route.path} -> ${route.file}`)
 }

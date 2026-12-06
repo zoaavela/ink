@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Project } from '@/data/projects'
 import { createInkRenderer, type InkRenderer } from '@/lib/ink/renderer'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY } from '@/lib/useMediaQuery'
+import { mark } from '@/lib/perf'
+import noiseUrl from '@/assets/ink-noise.bin?url'
 import InkImage from './InkImage'
 import styles from './InkTexture.module.css'
 
@@ -11,11 +13,36 @@ interface Props {
   children?: ReactNode
 }
 
-/** Sous ce débit mesuré pendant les deux premières secondes, on garde l'image fixe. */
-const MIN_FPS = 30
+/** Le rendu est plafonné à 30 images par seconde. */
+const FRAME_MS = 1000 / 30
+/**
+ * Sous ce débit mesuré pendant les deux premières secondes, on garde l'image fixe.
+ * Le seuil est un peu sous le plafond de 30 pour tolérer la gigue de rafraîchissement.
+ */
+const MIN_FPS = 25
 const MEASURE_MS = 2000
 
-const STILL_SIZES = '(max-width: 799.98px) 100vw, 60vw'
+/** Texture de bruit lue par le shader, téléchargée une seule fois, hors du chemin du texte. */
+let noiseLoad: Promise<Uint8Array> | null = null
+function loadNoise(): Promise<Uint8Array> {
+  noiseLoad ??= fetch(noiseUrl, { priority: 'low' } as RequestInit)
+    .then((response) => {
+      if (!response.ok) throw new Error('bruit indisponible')
+      return response.arrayBuffer()
+    })
+    .then((buffer) => new Uint8Array(buffer))
+  noiseLoad.catch(() => {
+    noiseLoad = null
+  })
+  return noiseLoad
+}
+// Dès le chargement du script sur ordinateur : le téléchargement avance pendant l'hydratation.
+if (typeof window !== 'undefined' && !window.matchMedia(MOBILE_QUERY).matches) {
+  loadNoise().catch(() => {})
+}
+
+/** Identique à `imagesizes` du préchargement (scripts/postbuild.mjs) pour réutiliser la même image. */
+const STILL_SIZES = '(max-width: 799.98px) calc(100vw - 32px), 60vw'
 
 /**
  * Texture d'encre : l'image fixe du projet s'affiche tout de suite, puis le canvas
@@ -52,6 +79,7 @@ export default function InkTexture({ project, className, children }: Props) {
       let renderer: InkRenderer | null = null
       let disposed = false
       let last = origin
+      let lastDraw = 0
       let raf = 0
       let startFrame = 0
       let idleHandle = 0
@@ -82,12 +110,21 @@ export default function InkTexture({ project, className, children }: Props) {
       const tick = (now: number) => {
         raf = 0
         if (!renderer) return
+        // 30 images par seconde au plus : une image du navigateur sur deux.
+        if (!reduced && now - lastDraw < FRAME_MS - 3) {
+          schedule()
+          return
+        }
+        lastDraw = now
         const dt = Math.min(0.1, (now - last) / 1000)
         last = now
         renderer.frame(reduced ? 0 : (now - origin) / 1000, dt)
         dirty = false
         if (!revealed) {
           revealed = true
+          mark('ink:first-draw')
+          // Deux images plus tard, la première image dessinée est à l'écran.
+          requestAnimationFrame(() => requestAnimationFrame(() => mark('ink:first-frame')))
           setReady(true)
         }
         if (!measured) {
@@ -117,8 +154,11 @@ export default function InkTexture({ project, className, children }: Props) {
 
       // WebGL n'est initialisé qu'après le premier affichage, quand le navigateur est disponible.
       const init = async () => {
+        mark('ink:gl-init-start')
         try {
-          const created = await createInkRenderer(canvas, projectRef.current)
+          const noise = await loadNoise()
+          mark('ink:noise-loaded')
+          const created = await createInkRenderer(canvas, projectRef.current, noise)
           if (disposed || stopped || !created) {
             created?.dispose()
             return
@@ -212,7 +252,13 @@ export default function InkTexture({ project, className, children }: Props) {
       ref={frameRef}
       className={[styles.frame, ready ? styles.ready : '', className ?? ''].join(' ').trim()}
     >
-      <InkImage project={project} className={styles.still} sizes={STILL_SIZES} />
+      <InkImage
+        project={project}
+        className={styles.still}
+        sizes={STILL_SIZES}
+        priority
+        onShown={() => mark('ink:still-shown')}
+      />
       <canvas ref={canvasRef} className={styles.canvas} />
       <div className={styles.grain} aria-hidden="true" />
       {children}

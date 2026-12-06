@@ -7,10 +7,10 @@ import styles from './ProjectBlocks.module.css'
 export default function ProjectBlocks({ projects }: { projects: Project[] }) {
   return (
     <ul className={styles.list}>
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <li key={project.slug} data-slug={project.slug}>
           <Link to={`/projets/${project.slug}`} className={styles.block}>
-            <InkImage project={project} className={styles.image} />
+            <InkImage project={project} className={styles.image} priority={index === 0} />
             <span className={styles.meta}>
               <span className={styles.title}>{project.title}</span>
               <span className={styles.year}>{project.year}</span>

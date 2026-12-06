@@ -5,12 +5,15 @@ import { projects } from '@/data/projects'
 import { site } from '@/data/site'
 import { DUOS } from '@/lib/ink/palettes'
 import { getPageMeta } from '@/lib/pageMeta'
+import { PreviewsContext, type Previews } from '@/lib/previews'
 
-export function render(url: string): string {
+export function render(url: string, previews: Previews): string {
   return renderToString(
-    <StaticRouter location={url}>
-      <App />
-    </StaticRouter>,
+    <PreviewsContext.Provider value={previews}>
+      <StaticRouter location={url}>
+        <App />
+      </StaticRouter>
+    </PreviewsContext.Provider>,
   )
 }
 

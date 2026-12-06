@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "noise": "node scripts/noise.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
