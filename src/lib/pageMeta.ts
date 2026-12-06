@@ -13,7 +13,7 @@ export function getPageMeta(pathname: string): PageMeta {
   const clean = pathname.replace(/\/+$/, '') || '/'
   if (clean === '/') {
     return {
-      title: `${site.name} | ${site.title}`,
+      title: site.name,
       description: site.description,
       imageSlug: null,
       index: true,

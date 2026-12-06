@@ -4,9 +4,7 @@
  */
 export const site = {
   name: 'Enzo',
-  title: 'Portfolio, développement, data et DevOps',
-  description:
-    "Portfolio d'un étudiant en école d'ingénieur : projets en développement, data et DevOps.",
+  description: "Les projets d'Enzo ABDI",
   email: 'enzooabdi@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdienzo/',
   github: 'https://github.com/zoaavela',
