@@ -5,6 +5,9 @@ const SLOTS = 2
 const TRANSITION_SECONDS = 0.6
 const RENDER_SCALE = 0.6
 const MAX_WIDTH = 1280
+/** Hauteur d'écran (px CSS) qui correspond à 2,6 unités de bruit : la référence ordinateur. */
+const REFERENCE_HEIGHT = 880
+const NOISE_UNITS = 2.6
 const MAX_PIXELS = 600_000
 
 interface Layer {
@@ -57,6 +60,7 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
   const uniforms = {
     r: loc('r'),
     t: loc('t'),
+    k: loc('k'),
     S: loc('S[0]'),
     M: loc('M[0]'),
     W: loc('W[0]'),
@@ -69,6 +73,7 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
   let progress = 1
   let width = 1
   let height = 1
+  let unitsPerPixel = 1
 
   const advance = (dt: number) => {
     if (progress >= 1) return
@@ -128,6 +133,7 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
       }
       width = Math.max(1, Math.round(w))
       height = Math.max(1, Math.round(h))
+      unitsPerPixel = NOISE_UNITS / (REFERENCE_HEIGHT * (width / cssWidth))
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width
         canvas.height = height
@@ -154,6 +160,7 @@ export function createInkRenderer(canvas: HTMLCanvasElement, initial: InkSpec): 
       gl.viewport(0, 0, width, height)
       gl.uniform2f(uniforms.r, width, height)
       gl.uniform1f(uniforms.t, time)
+      gl.uniform1f(uniforms.k, unitsPerPixel)
       gl.uniform1fv(uniforms.S, seeds)
       gl.uniform1fv(uniforms.M, modes)
       gl.uniform1fv(uniforms.W, weights)

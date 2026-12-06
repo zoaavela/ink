@@ -24,7 +24,6 @@ export default function Home() {
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY)
   const mobile = useMediaQuery(MOBILE_QUERY)
   const listRef = useRef<HTMLDivElement>(null)
-  const textureRef = useRef<HTMLElement>(null)
   const [current, setCurrent] = useState(() => initialIndex(location.state))
   const [shown, setShown] = useState(current)
   const [swapping, setSwapping] = useState(false)
@@ -48,9 +47,10 @@ export default function Home() {
 
   // Sur téléphone, le projet courant suit le défilement.
   useScrollSelect(mobile, listRef, select, () => {
-    const textureBottom = textureRef.current?.getBoundingClientRect().bottom ?? 0
-    // À 30 % de la zone visible sous la texture (voir `.list` dans Home.module.css).
-    return textureBottom + (window.innerHeight - textureBottom) * 0.3
+    // Ligne de référence : le centre de la première ligne fermée, à l'ouverture de la page.
+    const first = listRef.current?.querySelector<HTMLElement>('[data-index]')
+    if (!first) return window.innerHeight / 2
+    return first.getBoundingClientRect().top + window.scrollY + first.offsetHeight / 2
   })
 
   // Au retour d'une page projet, la liste se replace sur ce projet.
@@ -95,7 +95,7 @@ export default function Home() {
           <Link to="/mentions-legales">Mentions légales</Link>
         </footer>
       </section>
-      <section className={styles.right} aria-hidden="true" ref={textureRef}>
+      <section className={styles.right} aria-hidden="true">
         <InkTexture ink={project} />
       </section>
     </main>

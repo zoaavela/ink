@@ -4,6 +4,9 @@ export const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
  * Un seul programme, six motifs. Chaque motif renvoie une intensité (0 = fond
  * clair, 1 = teinte moyenne, au-delà = teinte profonde). Jusqu'à deux motifs
  * sont mélangés pendant une transition ; hors transition, un seul est calculé.
+ * La densité des formes est la même partout : `k` donne les unités de bruit par pixel
+ * du canvas, calculées pour une hauteur de référence de 880 px à l'écran. Un petit
+ * panneau montre donc un morceau du même motif, sans zoom.
  * Le grain et la poussière ne sont pas calculés ici : ils sont en surcouche CSS.
  * Le hash est sans sinus (Dave Hoskins), stable en mediump comme en highp.
  * Le même calcul est porté en JavaScript dans scripts/ink-cpu.mjs pour les
@@ -17,6 +20,7 @@ precision mediump float;
 #endif
 uniform vec2 r;
 uniform float t;
+uniform float k;
 uniform float S[2];
 uniform float M[2];
 uniform float W[2];
@@ -59,7 +63,7 @@ float pelage(vec2 p,float s){
 }
 
 float spirale(vec2 p,float s){
- vec2 e=p-(vec2(1.9,1.3)+vec2(sin(s),cos(s*1.7))*.25);
+ vec2 e=p-(vec2(1.25,1.3)+vec2(sin(s),cos(s*1.7))*.25);
  float rr=length(e);
  float a=atan(e.y,e.x+.0001);
  float ph=a*2.+log(rr+.08)*3.4-t*.05+fc(p*.9+s)*2.6;
@@ -70,7 +74,7 @@ float spirale(vec2 p,float s){
 }
 
 float fleur(vec2 p,float s){
- vec2 e=p-(vec2(2.,1.25)+vec2(cos(s*1.3),sin(s))*.3);
+ vec2 e=p-(vec2(1.25,1.3)+vec2(cos(s*1.3),sin(s))*.3);
  e+=(vec2(fc(p*1.3+s),fc(p*1.3+s+3.7))-.5)*.28;
  float rr=length(e);
  float a=atan(e.y,e.x+.0001);
@@ -125,7 +129,7 @@ vec3 paint(float v,vec3 l,vec3 m,vec3 d){
 }
 
 void main(){
- vec2 p=gl_FragCoord.xy/r.y*2.6;
+ vec2 p=(gl_FragCoord.xy-.5*r)*k+vec2(1.25,1.3);
  vec3 c=vec3(0.);
  for(int i=0;i<2;i++){
   if(W[i]>0.){

@@ -104,7 +104,7 @@ function pelage(px, py, s) {
 }
 
 function spirale(px, py, s) {
-  const ex = px - (1.9 + Math.sin(s) * 0.25)
+  const ex = px - (1.25 + Math.sin(s) * 0.25)
   const ey = py - (1.3 + Math.cos(s * 1.7) * 0.25)
   const rr = len(ex, ey)
   const a = Math.atan2(ey, ex + 0.0001)
@@ -116,8 +116,8 @@ function spirale(px, py, s) {
 }
 
 function fleur(px, py, s) {
-  let ex = px - (2 + Math.cos(s * 1.3) * 0.3)
-  let ey = py - (1.25 + Math.sin(s) * 0.3)
+  let ex = px - (1.25 + Math.cos(s * 1.3) * 0.3)
+  let ey = py - (1.3 + Math.sin(s) * 0.3)
   ex += (fc(px * 1.3 + s, py * 1.3 + s) - 0.5) * 0.28
   ey += (fc(px * 1.3 + s + 3.7, py * 1.3 + s + 3.7) - 0.5) * 0.28
   const rr = len(ex, ey)
@@ -194,11 +194,13 @@ export function renderInk({ seed, mode }, duo, width, height) {
   const out = new Uint8Array(width * height * 3)
   const fn = MODES[mode]
   const grain = mode === 5 ? 0.17 : 0.09
+  // Même densité que le site : 2,6 unités pour 880 px à l'écran, rendu à 60 %.
+  const units = 2.6 / (880 * 0.6)
   for (let row = 0; row < height; row++) {
     const fy = height - 1 - row + 0.5
     for (let x = 0; x < width; x++) {
       const fx = x + 0.5
-      const v = fn((fx / height) * 2.6, (fy / height) * 2.6, seed)
+      const v = fn((fx - width / 2) * units + 1.25, (fy - height / 2) * units + 1.3, seed)
       const k = clamp(v, 0, 1)
       const k2 = clamp(v - 0.85, 0, 1) * 1.4
       const g = (h(fx, fy) - 0.5) * grain

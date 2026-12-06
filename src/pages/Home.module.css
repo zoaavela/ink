@@ -83,41 +83,30 @@
 }
 
 @media (max-width: 799.98px) {
+  /*
+   * Ordre : en-tête, texture (panneau encadré), liste. Le conteneur de gauche
+   * disparaît de la mise en page pour que ses blocs se rangent avec la texture.
+   * Pas d'ancrage de défilement : la ligne courante change de hauteur sans décaler la page.
+   */
   .wrap {
     display: flex;
     flex-direction: column;
-  }
-
-  .right {
-    order: -1;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    height: var(--texture-h-mobile);
-    padding: 0;
-  }
-
-  /* Pas d'ancrage de défilement : la hauteur de la ligne courante change sans décaler la page. */
-  .wrap {
     overflow-anchor: none;
-  }
-
-  /* 16 px sous la texture, 24 px jusqu'à « Projets », 8 px jusqu'à la liste. */
-  .left {
-    gap: var(--s-6);
-    padding: var(--s-4) max(var(--s-4), var(--safe-right)) calc(var(--s-6) + var(--safe-bottom))
+    padding: 0 max(var(--s-4), var(--safe-right)) calc(var(--s-6) + var(--safe-bottom))
       max(var(--s-4), var(--safe-left));
   }
 
-  /* Le nom et les liens occupent une ligne ; la zone tactile des liens (48 px) déborde vers le bas. */
-  .top {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0 var(--s-4);
+  .left {
+    display: contents;
   }
 
-  .name {
-    line-height: var(--s-5);
+  .top {
+    order: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s-4);
+    min-height: var(--touch);
+    padding-top: var(--safe-top);
   }
 
   .nav {
@@ -125,26 +114,39 @@
   }
 
   .nav a {
-    align-items: flex-start;
     min-height: var(--touch);
-    margin-bottom: calc((var(--touch) - var(--s-5)) * -1);
     font-size: var(--fs-14);
-    line-height: var(--s-5);
   }
 
-  /*
-   * Laisse la place de faire défiler chaque ligne jusqu'à la ligne de référence
-   * (30 % de la zone visible), y compris la dernière.
-   */
+  /* La texture reste collée à 16 px du haut ; la bande de papier masque la liste qui passe derrière. */
+  .right {
+    order: 1;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: calc(var(--texture-h-mobile) + var(--s-4));
+    padding: var(--s-4) 0 0;
+    background: var(--paper);
+  }
+
   .list {
+    order: 2;
+    margin-top: var(--s-6);
+    /* Laisse chaque ligne remonter jusqu'à la ligne de référence, la dernière comprise. */
     padding-bottom: max(
       0px,
-      calc(0.7 * (var(--screen) - var(--texture-h-mobile)) - var(--list-tail))
+      calc(var(--screen) - var(--texture-h-mobile) - var(--list-gap) - var(--list-tail))
     );
   }
 
   .info {
+    order: 3;
     display: none;
+  }
+
+  .footer {
+    order: 4;
+    margin-top: var(--s-6);
   }
 
   .footer a {
