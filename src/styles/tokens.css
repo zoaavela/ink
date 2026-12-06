@@ -1,0 +1,65 @@
+:root {
+  /* Couleurs */
+  --paper: #eceeef;
+  --ink: #1d1a1b;
+  --sec: rgba(29, 26, 27, 0.68);
+  --mute: rgba(29, 26, 27, 0.5);
+  --rule: rgba(29, 26, 27, 0.1);
+  --on-ink: #fff;
+
+  /* Police */
+  --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* Tailles de texte */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-20: 20px;
+  --fs-36: 36px;
+
+  /* Espacements, grille de 4 px */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 28px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* Dimensions */
+  --touch: 44px;
+  --nav-h: 32px;
+  --year-col: 40px;
+  --kv-label: 72px;
+  --measure-info: 360px;
+  --measure-text: 560px;
+  --measure-who: 320px;
+  --head-h: 60vh;
+  --texture-h-mobile: 44vh;
+  --head-h-mobile: 40vh;
+
+  /* Mouvement */
+  --t-fast: 0.15s;
+  --t-swap: 0.2s;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --head-h: var(--head-h-mobile);
+  }
+}
+
+@supports (height: 1svh) {
+  :root {
+    --texture-h-mobile: 44svh;
+    --head-h-mobile: 40svh;
+  }
+}
