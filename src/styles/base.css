@@ -11,6 +11,8 @@ body {
   color: var(--ink);
   font: var(--fw-regular) var(--fs-13) / 1.5 var(--font);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
 }
 
 a,

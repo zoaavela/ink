@@ -44,7 +44,8 @@
 
 @media (max-width: 799.98px) {
   .bar {
-    padding: var(--s-4);
+    padding: calc(var(--s-4) + var(--safe-top)) max(var(--s-4), var(--safe-right)) 0
+      max(var(--s-4), var(--safe-left));
   }
 
   .barItem {
@@ -53,6 +54,12 @@
 
   .body {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--s-7) var(--s-4) var(--s-20);
+    padding: var(--s-7) max(var(--s-4), var(--safe-right)) calc(var(--s-20) + var(--safe-bottom))
+      max(var(--s-4), var(--safe-left));
+  }
+
+  .title {
+    font-size: var(--fs-28);
+    overflow-wrap: anywhere;
   }
 }

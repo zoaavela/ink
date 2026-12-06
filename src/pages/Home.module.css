@@ -1,7 +1,7 @@
 .wrap {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  min-height: 100vh;
+  min-height: var(--screen);
 }
 
 .left {
@@ -37,7 +37,13 @@
   transition: color var(--t-fast);
 }
 
-.nav a:hover {
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--ink);
+  }
+}
+
+.nav a:active {
   color: var(--ink);
 }
 
@@ -62,7 +68,7 @@
 .right {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: var(--screen);
   padding: var(--s-3) var(--s-3) var(--s-3) 0;
 }
 
@@ -92,14 +98,22 @@
   }
 
   .left {
-    padding: var(--s-6) var(--s-4);
+    padding: var(--s-4) max(var(--s-4), var(--safe-right)) calc(var(--s-6) + var(--safe-bottom))
+      max(var(--s-4), var(--safe-left));
   }
 
   .top {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .name {
+    min-width: 0;
   }
 
   .nav {
+    flex: none;
     gap: 0;
   }
 
@@ -109,16 +123,13 @@
     justify-content: center;
   }
 
+  /* L'icône du dernier lien s'aligne sur le bord du contenu. */
   .nav a:last-child {
-    margin-right: calc(var(--s-3) * -1);
-  }
-
-  .nav a:first-child {
-    margin-left: calc(var(--s-3) * -1);
+    margin-right: calc(var(--s-4) * -1);
   }
 
   .list {
-    padding-bottom: 40vh;
+    padding-bottom: var(--list-end);
   }
 
   .info {

@@ -18,3 +18,13 @@
 .value {
   margin: 0;
 }
+
+@media (max-width: 799.98px) {
+  .kv {
+    max-width: none;
+  }
+
+  .value {
+    overflow-wrap: anywhere;
+  }
+}
