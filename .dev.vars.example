@@ -1,0 +1,5 @@
+# Variables de la fonction d'envoi (functions/api/contact.ts), pour `wrangler pages dev`.
+# En production, les définir dans Cloudflare : Pages, Settings, Variables and Secrets.
+RESEND_API_KEY=
+CONTACT_TO=
+CONTACT_FROM=onboarding@resend.dev

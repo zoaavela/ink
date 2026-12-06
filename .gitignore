@@ -29,3 +29,4 @@ docs/
 
 dist-ssr
 .env
+.dev.vars

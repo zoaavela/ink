@@ -5,7 +5,7 @@ import ProjectBlocks from '@/components/ProjectBlocks'
 import ProjectInfo from '@/components/ProjectInfo'
 import ProjectList from '@/components/ProjectList'
 import { projects } from '@/data/projects'
-import { isFilled, site } from '@/data/site'
+import { site } from '@/data/site'
 import { isHydrated } from '@/lib/hydration'
 import { readHomeState } from '@/lib/navigation'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
@@ -63,8 +63,6 @@ export default function Home() {
   const infoProject = featured[shown] ?? featured[0]
   if (!project || !infoProject) return null
 
-  const contactHref = isFilled(site.email) ? `mailto:${site.email}` : null
-
   return (
     <main className={styles.wrap}>
       <section className={styles.left}>
@@ -75,11 +73,7 @@ export default function Home() {
             <a href={site.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
-            {contactHref ? (
-              <a href={contactHref}>Contact</a>
-            ) : (
-              <Link to="/mentions-legales">Contact</Link>
-            )}
+            <Link to="/contact">Contact</Link>
           </nav>
         </div>
         <div className={styles.list}>

@@ -27,6 +27,14 @@ export function getPageMeta(pathname: string): PageMeta {
       index: true,
     }
   }
+  if (clean === '/contact') {
+    return {
+      title: `Contact | ${site.name}`,
+      description: `Écrire à ${site.name} : formulaire de contact, mail et réseaux.`,
+      imageSlug: null,
+      index: true,
+    }
+  }
   if (clean === '/archives') {
     return {
       title: `Archives | ${site.name}`,

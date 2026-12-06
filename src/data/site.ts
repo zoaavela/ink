@@ -7,15 +7,15 @@ export const site = {
   title: 'Portfolio, développement, data et DevOps',
   description:
     "Portfolio d'un étudiant en école d'ingénieur : projets en développement, data et DevOps.",
-  email: '[adresse mail]',
+  email: 'enzooabdi@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdienzo/',
   github: 'https://github.com/zoaavela',
   cv: '/cv.pdf',
   /* Mentions légales : seules les informations que seul le propriétaire connaît restent à fournir. */
   legal: {
-    surname: '[nom de famille]',
-    address: '[adresse ou mention de domiciliation]',
-    host: "[nom, adresse et téléphone de l'hébergeur]",
+    surname: 'ABDI',
+    address: 'Paris, France',
+    host: 'Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis',
   },
 } as const
 

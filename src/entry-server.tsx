@@ -26,6 +26,7 @@ export function listRoutes(): Array<{ path: string; file: string; status: number
       file: `projets/${p.slug}/index.html`,
       status: 200,
     })),
+    { path: '/contact', file: 'contact/index.html', status: 200 },
     { path: '/archives', file: 'archives/index.html', status: 200 },
     { path: '/mentions-legales', file: 'mentions-legales/index.html', status: 200 },
     { path: '/introuvable', file: '404.html', status: 404 },

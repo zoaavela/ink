@@ -4,6 +4,7 @@ import ScrollToTop from '@/components/ScrollToTop'
 import { markHydrated } from '@/lib/hydration'
 import PageMeta from '@/components/PageMeta'
 import Archives from '@/pages/Archives'
+import Contact from '@/pages/Contact'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
 import NotFound from '@/pages/NotFound'
@@ -21,6 +22,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projets/:slug" element={<Project />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/archives" element={<Archives />} />
         <Route path="/mentions-legales" element={<Legal />} />
         <Route path="*" element={<NotFound />} />

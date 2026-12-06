@@ -40,13 +40,16 @@ export default function Legal() {
       </p>
       <h2>Données personnelles et cookies</h2>
       <p>
-        Ce site ne dépose aucun cookie et ne contient aucun formulaire. Aucune donnée personnelle
-        n'est collectée par le site lui-même. Si vous écrivez à l'adresse indiquée ci-dessus, votre
-        message n'est utilisé que pour vous répondre.
+        Ce site ne dépose aucun cookie. Le formulaire de contact recueille votre nom, votre adresse
+        mail et votre message, uniquement pour vous répondre. Ces données sont transmises par mail à
+        l'éditeur, par l'intermédiaire du service d'envoi Resend, et ne sont ni vendues ni utilisées
+        à une autre fin. Elles sont conservées dans la boîte mail de l'éditeur le temps nécessaire à
+        l'échange, puis supprimées.
       </p>
       <p>
-        La mesure d'audience, quand elle est activée, fonctionne sans cookie et ne conserve aucune
-        donnée permettant d'identifier un visiteur.
+        Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant
+        à l'adresse indiquée dans la rubrique Contact. La mesure d'audience, quand elle est activée,
+        fonctionne sans cookie et ne conserve aucune donnée permettant d'identifier un visiteur.
       </p>
     </PlainPage>
   )
