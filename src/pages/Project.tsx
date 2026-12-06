@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
+import IconLabel from '@/components/IconLabel'
+import { BackIcon, ExternalIcon } from '@/components/icons'
 import InkTexture from '@/components/InkTexture'
 import KeyValue from '@/components/KeyValue'
 import { findIndex, projects } from '@/data/projects'
@@ -34,7 +36,7 @@ export default function Project() {
           </div>
           <div className={styles.bar}>
             <Link to="/" state={back} className={styles.barItem}>
-              Retour
+              <IconLabel icon={<BackIcon />}>Retour</IconLabel>
             </Link>
             <span className={styles.barItem}>{site.name}</span>
           </div>
@@ -55,12 +57,16 @@ export default function Project() {
               <div className={styles.links}>
                 {project.demoUrl && (
                   <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                    Voir la démo
+                    <IconLabel after={<ExternalIcon />} underline>
+                      Voir la démo
+                    </IconLabel>
                   </a>
                 )}
                 {project.codeUrl && (
                   <a href={project.codeUrl} target="_blank" rel="noopener noreferrer">
-                    Voir le code
+                    <IconLabel after={<ExternalIcon />} underline>
+                      Voir le code
+                    </IconLabel>
                   </a>
                 )}
               </div>

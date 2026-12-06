@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import IconLabel from '@/components/IconLabel'
+import { CvIcon, GithubIcon, MailIcon } from '@/components/icons'
 import InkTexture from '@/components/InkTexture'
 import ProjectInfo from '@/components/ProjectInfo'
 import ProjectList from '@/components/ProjectList'
@@ -70,14 +72,28 @@ export default function Home() {
         <div className={styles.top}>
           <h1 className={styles.name}>{site.name}</h1>
           <nav className={styles.nav} aria-label="Liens">
-            <a href={site.cv}>CV</a>
-            <a href={site.github} target="_blank" rel="noopener noreferrer">
-              GitHub
+            <a href={site.cv} aria-label="CV">
+              <IconLabel icon={<CvIcon />} collapse>
+                CV
+              </IconLabel>
+            </a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <IconLabel icon={<GithubIcon />} collapse>
+                GitHub
+              </IconLabel>
             </a>
             {contactHref ? (
-              <a href={contactHref}>Contact</a>
+              <a href={contactHref} aria-label="Contact">
+                <IconLabel icon={<MailIcon />} collapse>
+                  Contact
+                </IconLabel>
+              </a>
             ) : (
-              <Link to="/mentions-legales">Contact</Link>
+              <Link to="/mentions-legales" aria-label="Contact">
+                <IconLabel icon={<MailIcon />} collapse>
+                  Contact
+                </IconLabel>
+              </Link>
             )}
           </nav>
         </div>
