@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import InkTexture from '@/components/InkTexture'
+import WordCloud from '@/components/WordCloud'
 import ProjectBlocks from '@/components/ProjectBlocks'
 import ProjectInfo from '@/components/ProjectInfo'
 import ProjectList from '@/components/ProjectList'
@@ -89,7 +90,9 @@ export default function Home() {
         </footer>
       </section>
       <section className={styles.right} aria-hidden="true">
-        <InkTexture project={project} />
+        <InkTexture project={project}>
+          <WordCloud project={project} />
+        </InkTexture>
       </section>
       <div className={styles.blocks} ref={blocksRef}>
         <h2 className={styles.label}>Projets</h2>

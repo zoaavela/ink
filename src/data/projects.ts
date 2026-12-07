@@ -17,6 +17,8 @@ export interface Project {
   category: string
   year: string
   stack: string[]
+  /** Mots-clés du nuage de mots de l'accueil, tirés du contenu du projet. */
+  keywords: string[]
   role: string
   /** Description courte, affichée dans la liste. */
   summary: string
@@ -43,6 +45,16 @@ export const projects: Project[] = [
     category: 'Data',
     year: '2026',
     stack: ['React', 'Symfony', 'Chart.js', 'Leaflet'],
+    keywords: [
+      'INSEE',
+      'logements sociaux',
+      'visualisation de données',
+      'cartographie',
+      'API sécurisée',
+      'PHP',
+      'indicateurs',
+      'matrice territoriale',
+    ],
     role: 'Lead data',
     summary:
       'Application de visualisation des données INSEE sur les logements sociaux, pour aider les acteurs du secteur à décider',
@@ -63,6 +75,17 @@ export const projects: Project[] = [
     category: 'Dev',
     year: '2026',
     stack: ['React', 'Three.js', 'React Three Fiber', 'GeoJSON'],
+    keywords: [
+      'WebGL',
+      'modélisation 3D',
+      'Blender',
+      'globe interactif',
+      'cartographie',
+      'phurba',
+      'Sowa Rigpa',
+      'dzongs',
+      'drogpa',
+    ],
     role: 'Développeur front-end',
     summary:
       'Site de découverte culturelle du Tibet, avec un globe interactif, un objet 3D et des articles de fond',
@@ -83,6 +106,14 @@ export const projects: Project[] = [
     category: 'DevOps',
     year: '2026',
     stack: ['Python', 'Expressions régulières', 'CLI'],
+    keywords: [
+      'logs Apache',
+      'Syslog',
+      'analyse de logs',
+      'bibliothèque standard',
+      'zéro dépendance',
+      'Python pur',
+    ],
     role: 'Seul',
     summary:
       'Outil en ligne de commande qui nettoie et analyse des fichiers de logs, sans aucune dépendance',
@@ -102,6 +133,14 @@ export const projects: Project[] = [
     category: 'Dev',
     year: '2025',
     stack: ['HTML', 'CSS', 'JavaScript'],
+    keywords: [
+      'web documentaire',
+      'interview',
+      'podcast',
+      'audio',
+      'galerie photo',
+      'sans framework',
+    ],
     role: 'Seul',
     summary:
       'Web documentaire sur le tennis, avec une interview au club de Meaux, un podcast, des articles et une galerie photo',
@@ -122,6 +161,7 @@ export const projects: Project[] = [
     category: 'Dev',
     year: '2025',
     stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+    keywords: ["club d'aviation", 'refonte de site', 'page unique', 'responsive', 'GitHub Pages'],
     role: 'Seul',
     summary: "Refonte complète du site d'un club d'aviation, design, structure et contenu",
     text: 'Repartir de zéro sur un site existant pour en faire une page unique propre et cohérente.',
@@ -141,6 +181,14 @@ export const projects: Project[] = [
     category: 'Dev',
     year: '2024',
     stack: ['HTML', 'CSS', 'JavaScript'],
+    keywords: [
+      'agence de voyage',
+      'formulaire',
+      'DOM',
+      'événements',
+      'JavaScript natif',
+      'sans framework',
+    ],
     role: 'Seul',
     summary:
       "Mon premier site, la vitrine d'une agence de voyage fictive, retravaillée au fil du temps",
