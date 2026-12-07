@@ -80,9 +80,6 @@
 .links a {
   position: relative;
   z-index: 1;
-  text-decoration: underline;
-  text-underline-offset: var(--s-1);
-  text-decoration-thickness: 1px;
 }
 
 @media (max-width: 799.98px) {

@@ -38,6 +38,35 @@ button {
   text-decoration: none;
 }
 
+/* Soulignement fait de la texture d'encre, visible au survol et au focus clavier.
+   Les lignes entières (liste, blocs, pagination) ont déjà leur retour visuel. */
+a:not([class*='row']):not([class*='block']):not([class*='pagerItem']) {
+  position: relative;
+}
+
+a:not([class*='row']):not([class*='block']):not([class*='pagerItem'])::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 0.7em);
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  a:not([class*='row']):not([class*='block']):not([class*='pagerItem']):hover::after {
+    opacity: 1;
+  }
+}
+
+a:not([class*='row']):not([class*='block']):not([class*='pagerItem']):focus-visible::after {
+  opacity: 1;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 1px solid var(--ink);

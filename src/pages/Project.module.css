@@ -65,9 +65,7 @@
 }
 
 .links a {
-  text-decoration: underline;
-  text-underline-offset: var(--s-1);
-  text-decoration-thickness: 1px;
+  display: inline-block;
 }
 
 .pager {
