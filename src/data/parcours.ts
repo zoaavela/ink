@@ -23,8 +23,8 @@ export const parcours: ParcoursSection[] = [
         title: 'Alternant data',
         lines: [
           'Ministère de la Transition écologique',
-          'Développement et hébergement d'outils d'automatisation pour mon service',
-          'Ces outils réduisent nettement le temps de traitement des dossiers de l'équipe',
+          "Développement et hébergement d'outils d'automatisation pour mon service",
+          "Ces outils réduisent nettement le temps de traitement des dossiers de l'équipe",
         ],
       },
       {
