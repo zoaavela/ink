@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom'
-import GlitchWord from '@/components/GlitchWord'
-import { GAME_PATH, GAME_YEAR } from '@/data/game'
 import type { Project } from '@/data/projects'
 import styles from './ProjectList.module.css'
 
@@ -29,20 +27,6 @@ export default function ProjectList({ projects, current, onSelect }: Props) {
           </Link>
         </li>
       ))}
-      <li className={styles.item} data-index={projects.length}>
-        <Link
-          to={GAME_PATH}
-          className={`${styles.row} ${styles.game}`}
-          aria-label="Jeu"
-          onPointerEnter={(e) => {
-            if (e.pointerType !== 'touch') onSelect(projects.length)
-          }}
-          onFocus={() => onSelect(projects.length)}
-        >
-          <GlitchWord className={styles.title} />
-          <span className={styles.year}>{GAME_YEAR}</span>
-        </Link>
-      </li>
     </ul>
   )
 }

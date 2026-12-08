@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { gameTexture } from '@/data/game'
 import type { Texture } from '@/lib/ink/palettes'
+import { useSecretClicks } from '@/lib/useSecretClicks'
 import { createInkRenderer, type InkRenderer } from '@/lib/ink/renderer'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY } from '@/lib/useMediaQuery'
 import { mark } from '@/lib/perf'
@@ -9,6 +11,8 @@ import styles from './InkTexture.module.css'
 
 interface Props {
   project: Texture
+  /** Cinq clics rapides mènent au jeu. */
+  secret?: boolean
   className?: string
   children?: ReactNode
 }
@@ -48,7 +52,9 @@ const STILL_SIZES = '(max-width: 799.98px) calc(100vw - 32px), 60vw'
  * Texture d'encre : l'image fixe du projet s'affiche tout de suite, puis le canvas
  * WebGL, initialisé après le premier affichage, apparaît en fondu par-dessus.
  */
-export default function InkTexture({ project, className, children }: Props) {
+export default function InkTexture({ project: base, secret = false, className, children }: Props) {
+  const clicks = useSecretClicks()
+  const project = secret && clicks.special ? gameTexture : base
   const frameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const projectRef = useRef(project)
@@ -250,7 +256,15 @@ export default function InkTexture({ project, className, children }: Props) {
   return (
     <div
       ref={frameRef}
-      className={[styles.frame, ready ? styles.ready : '', className ?? ''].join(' ').trim()}
+      className={[
+        styles.frame,
+        ready ? styles.ready : '',
+        secret ? clicks.className : '',
+        className ?? '',
+      ]
+        .join(' ')
+        .trim()}
+      onClick={secret ? clicks.onClick : undefined}
     >
       <InkImage
         project={project}

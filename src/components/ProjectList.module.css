@@ -29,10 +29,3 @@
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
-
-/* Dernière ligne : elle garde la couleur discrète, même au survol. */
-.row.game,
-.row.game:active,
-.row.game[aria-current='true'] {
-  color: var(--mute);
-}

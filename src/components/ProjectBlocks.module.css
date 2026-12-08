@@ -46,8 +46,3 @@
   font-size: var(--fs-15);
   color: var(--sec);
 }
-
-/* Dernière carte : titre en couleur discrète. */
-.title.game {
-  color: var(--mute);
-}

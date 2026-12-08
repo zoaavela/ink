@@ -6,6 +6,8 @@ import '@/styles/base.css'
 import App from '@/App'
 import { PreviewsContext, readPreviews } from '@/lib/previews'
 
+if (import.meta.env.PROD) console.log('psst. tape play.')
+
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>

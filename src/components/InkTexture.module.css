@@ -51,3 +51,7 @@
 .ready .grain {
   opacity: 0.4;
 }
+
+.frame {
+  user-select: none;
+}
