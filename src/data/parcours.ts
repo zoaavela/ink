@@ -16,12 +16,34 @@ export interface ParcoursSection {
 
 export const parcours: ParcoursSection[] = [
   {
-    heading: 'Ce que je cherche',
+    heading: 'Expériences',
     rows: [
-      { label: 'Contrat', title: 'Alternance de 36 mois à partir de septembre 2026' },
-      { label: 'Rythme', title: "3 jours en entreprise, 2 jours à l'école" },
-      { label: 'Lieu', title: 'Île-de-France' },
-      { label: 'Permis', title: 'B' },
+      {
+        label: 'Depuis septembre 2026',
+        title: 'Alternant data',
+        lines: [
+          'Ministère de la Transition écologique',
+          'Développement et hébergement d'outils d'automatisation pour mon service',
+          'Ces outils réduisent nettement le temps de traitement des dossiers de l'équipe',
+        ],
+      },
+      {
+        label: '2 mois',
+        title: 'Stagiaire',
+        lines: [
+          'Gleam Agency',
+          "Conception d'un outil d'aide à l'écriture pour les artistes d'un label",
+        ],
+      },
+      {
+        label: '16 juin au 18 juillet 2025',
+        title: 'Stagiaire data et innovation',
+        lines: [
+          'La Banque Postale, Issy-les-Moulineaux',
+          "Industrialisation de scripts d'extraction de données et automatisation de traitements (PHP, PostgreSQL)",
+          'Outils data internes, imports et exports automatisés (Python, PostgreSQL), avec des interfaces de consultation',
+        ],
+      },
     ],
   },
   {
@@ -30,7 +52,7 @@ export const parcours: ParcoursSection[] = [
       {
         label: 'Depuis septembre 2026',
         title: 'Cycle ingénieur Big Data et Machine Learning',
-        lines: ['EFREI Paris, en alternance'],
+        lines: ['EFREI Paris, en alternance', 'En 1re année'],
       },
       {
         label: '2024 à 2026',
@@ -38,21 +60,7 @@ export const parcours: ParcoursSection[] = [
         lines: [
           'IUT de Meaux, Université Gustave Eiffel',
           'Parcours développement web et dispositifs interactifs',
-          'Major de promotion en 1re et 2e année',
-        ],
-      },
-    ],
-  },
-  {
-    heading: 'Expériences',
-    rows: [
-      {
-        label: 'Juin à juillet 2025',
-        title: 'Stagiaire data et innovation',
-        lines: [
-          'La Banque Postale, Issy-les-Moulineaux',
-          "Industrialisation de scripts d'extraction de données et automatisation de traitements (PHP, PostgreSQL)",
-          'Outils data internes, imports et exports automatisés (Python, PostgreSQL), avec des interfaces de consultation',
+          'Major de promotion les deux années',
         ],
       },
     ],
