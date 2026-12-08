@@ -70,7 +70,7 @@ export default function Home() {
         <div className={styles.top}>
           <h1 className={styles.name}>{site.name}</h1>
           <nav className={styles.nav} aria-label="Liens">
-            <a href={site.cv}>CV</a>
+            <Link to="/parcours">Parcours</Link>
             <a href={site.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>

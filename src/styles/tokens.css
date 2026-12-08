@@ -42,6 +42,7 @@
   --nav-h: 32px;
   --year-col: 40px;
   --kv-label: 72px;
+  --parcours-label: 160px;
   --measure-info: 360px;
   --measure-text: 560px;
   --measure-who: 320px;
@@ -71,5 +72,6 @@
   :root {
     --touch: 48px;
     --year-col: 48px;
+    --parcours-label: 104px;
   }
 }

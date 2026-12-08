@@ -9,6 +9,7 @@ import Contact from '@/pages/Contact'
 import Home from '@/pages/Home'
 import Legal from '@/pages/Legal'
 import NotFound from '@/pages/NotFound'
+import Parcours from '@/pages/Parcours'
 import Project from '@/pages/Project'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projets/:slug" element={<Project />} />
+        <Route path="/parcours" element={<Parcours />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/archives" element={<Archives />} />
         <Route path="/mentions-legales" element={<Legal />} />

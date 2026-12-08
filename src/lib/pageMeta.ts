@@ -27,6 +27,14 @@ export function getPageMeta(pathname: string): PageMeta {
       index: true,
     }
   }
+  if (clean === '/parcours') {
+    return {
+      title: `Parcours | ${site.name}`,
+      description: `Formation, expériences et compétences de ${site.name}.`,
+      imageSlug: null,
+      index: true,
+    }
+  }
   if (clean === '/contact') {
     return {
       title: `Contact | ${site.name}`,
