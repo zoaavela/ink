@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Project } from '@/data/projects'
+import type { Texture } from '@/lib/ink/palettes'
 import { createInkRenderer, type InkRenderer } from '@/lib/ink/renderer'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY } from '@/lib/useMediaQuery'
 import { mark } from '@/lib/perf'
@@ -8,7 +8,7 @@ import InkImage from './InkImage'
 import styles from './InkTexture.module.css'
 
 interface Props {
-  project: Project
+  project: Texture
   className?: string
   children?: ReactNode
 }

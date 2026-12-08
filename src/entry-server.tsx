@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from '@/App'
+import { gameTexture } from '@/data/game'
 import { projects } from '@/data/projects'
 import { site } from '@/data/site'
 import { DUOS } from '@/lib/ink/palettes'
@@ -18,7 +19,12 @@ export function render(url: string, previews: Previews): string {
 }
 
 /** Adresses à pré-rendre, avec le fichier de sortie. */
-export function listRoutes(): Array<{ path: string; file: string; status: number }> {
+export function listRoutes(): Array<{
+  path: string
+  file: string
+  status: number
+  sitemap?: boolean
+}> {
   return [
     { path: '/', file: 'index.html', status: 200 },
     ...projects.map((p) => ({
@@ -27,6 +33,7 @@ export function listRoutes(): Array<{ path: string; file: string; status: number
       status: 200,
     })),
     { path: '/parcours', file: 'parcours/index.html', status: 200 },
+    { path: '/jeu', file: 'jeu/index.html', status: 200, sitemap: false },
     { path: '/contact', file: 'contact/index.html', status: 200 },
     { path: '/archives', file: 'archives/index.html', status: 200 },
     { path: '/mentions-legales', file: 'mentions-legales/index.html', status: 200 },
@@ -34,4 +41,4 @@ export function listRoutes(): Array<{ path: string; file: string; status: number
   ]
 }
 
-export { DUOS, getPageMeta, projects, site }
+export { DUOS, gameTexture, getPageMeta, projects, site }

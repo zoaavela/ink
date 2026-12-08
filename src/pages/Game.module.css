@@ -1,0 +1,53 @@
+.screen {
+  position: relative;
+  height: var(--screen);
+  overflow: hidden;
+}
+
+.texture {
+  height: 100%;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  padding: var(--s-5) var(--s-10);
+  z-index: 2;
+}
+
+.back {
+  min-height: var(--nav-h);
+  display: inline-flex;
+  align-items: center;
+  color: var(--on-ink);
+  mix-blend-mode: difference;
+}
+
+.word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-36);
+  font-weight: var(--fw-regular);
+  line-height: 1.1;
+  color: var(--on-ink);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+@media (max-width: 799.98px) {
+  .bar {
+    padding: var(--safe-top) max(var(--s-4), var(--safe-right)) 0 max(var(--s-4), var(--safe-left));
+  }
+
+  .back {
+    min-height: var(--touch);
+  }
+
+  .word {
+    font-size: var(--fs-28);
+  }
+}

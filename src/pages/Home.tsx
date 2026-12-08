@@ -5,8 +5,10 @@ import WordCloud from '@/components/WordCloud'
 import ProjectBlocks from '@/components/ProjectBlocks'
 import ProjectInfo from '@/components/ProjectInfo'
 import ProjectList from '@/components/ProjectList'
+import { gameTexture } from '@/data/game'
 import { projects } from '@/data/projects'
 import { site } from '@/data/site'
+import type { Texture } from '@/lib/ink/palettes'
 import { isHydrated } from '@/lib/hydration'
 import { readHomeState } from '@/lib/navigation'
 import { MOBILE_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/useMediaQuery'
@@ -14,6 +16,8 @@ import styles from './Home.module.css'
 
 const SWAP_DELAY = 120
 const featured = projects.filter((p) => p.selection)
+/** Les textures de la liste, dans l'ordre : les projets, puis celle du jeu. */
+const textures: Texture[] = [...featured, gameTexture]
 
 function initialIndex(state: unknown): number {
   if (!isHydrated()) return 0
@@ -60,9 +64,10 @@ export default function Home() {
     if (block) window.scrollTo(0, block.getBoundingClientRect().top + window.scrollY - 16)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const project = featured[current] ?? featured[0]
-  const infoProject = featured[shown] ?? featured[0]
-  if (!project || !infoProject) return null
+  const project = textures[current] ?? textures[0]
+  const featuredProject = featured[current]
+  const infoProject = featured[shown] ?? null
+  if (!project) return null
 
   return (
     <main className={styles.wrap}>
@@ -91,7 +96,7 @@ export default function Home() {
       </section>
       <section className={styles.right} aria-hidden="true">
         <InkTexture project={project}>
-          <WordCloud project={project} />
+          {featuredProject && <WordCloud project={featuredProject} />}
         </InkTexture>
       </section>
       <div className={styles.blocks} ref={blocksRef}>

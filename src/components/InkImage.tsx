@@ -1,6 +1,5 @@
 import { useContext } from 'react'
-import type { Project } from '@/data/projects'
-import { DUOS, cssRgb } from '@/lib/ink/palettes'
+import { DUOS, cssRgb, type Texture } from '@/lib/ink/palettes'
 import { PreviewsContext } from '@/lib/previews'
 import styles from './InkImage.module.css'
 
@@ -9,7 +8,7 @@ const SMALL = 480
 const LARGE = 960
 
 interface Props {
-  project: Project
+  project: Texture
   className?: string
   sizes?: string
   /** Image visible dès l'ouverture : chargée tout de suite et en priorité. */

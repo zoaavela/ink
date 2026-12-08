@@ -35,6 +35,14 @@ export function getPageMeta(pathname: string): PageMeta {
       index: true,
     }
   }
+  if (clean === '/jeu') {
+    return {
+      title: `Jeu | ${site.name}`,
+      description: 'Page en construction.',
+      imageSlug: null,
+      index: false,
+    }
+  }
   if (clean === '/contact') {
     return {
       title: `Contact | ${site.name}`,

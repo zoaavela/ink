@@ -30,7 +30,7 @@ const STILL_SIZES = '(max-width: 799.98px) calc(100vw - 32px), 60vw'
 
 const dist = path.resolve('dist')
 const ssr = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
-const { render, listRoutes, getPageMeta, projects, site, DUOS } = ssr
+const { render, listRoutes, getPageMeta, projects, site, DUOS, gameTexture } = ssr
 
 const escapeAttr = (s) =>
   String(s)
@@ -54,7 +54,9 @@ async function shareImage(name, project) {
   const big = upscale(rgb, OG_WIDTH, OG_HEIGHT, 2)
   await write(`og/${name}.png`, encodePng(OG_WIDTH * 2, OG_HEIGHT * 2, big))
 }
-for (const project of projects) {
+// La texture du jeu a ses images fixes, mais ni image de partage ni page projet.
+const textures = [...projects, gameTexture]
+for (const project of textures) {
   for (const width of IMAGE_WIDTHS) {
     await write(
       `img/${project.slug}-${width}.webp`,
@@ -64,7 +66,7 @@ for (const project of projects) {
 }
 // Aperçus flous de 24 px, intégrés au HTML (flou immédiat avant l'image fixe)
 const previews = {}
-for (const project of projects)
+for (const project of textures)
   previews[project.slug] = await inkPreview(project, DUOS[project.duo])
 const previewsJson = JSON.stringify(previews).replace(/</g, '\\u003c')
 
@@ -132,7 +134,7 @@ if (siteUrl) robots.push('', `Sitemap: ${siteUrl}/sitemap.xml`)
 await write('robots.txt', robots.join('\n') + '\n')
 
 if (siteUrl) {
-  const pages = listRoutes().filter((r) => r.status === 200)
+  const pages = listRoutes().filter((r) => r.status === 200 && r.sitemap !== false)
   const urls = pages
     .map((r) => `  <url><loc>${escapeText(siteUrl + (r.path === '/' ? '/' : r.path))}</loc></url>`)
     .join('\n')

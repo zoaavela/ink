@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import GlitchWord from '@/components/GlitchWord'
+import { GAME_PATH, GAME_YEAR, gameTexture } from '@/data/game'
 import type { Project } from '@/data/projects'
 import InkImage from './InkImage'
 import styles from './ProjectBlocks.module.css'
@@ -19,6 +21,15 @@ export default function ProjectBlocks({ projects }: { projects: Project[] }) {
           </Link>
         </li>
       ))}
+      <li data-slug={gameTexture.slug}>
+        <Link to={GAME_PATH} className={styles.block} aria-label="Jeu">
+          <InkImage project={gameTexture} className={styles.image} />
+          <span className={styles.meta}>
+            <GlitchWord className={`${styles.title} ${styles.game}`} />
+            <span className={styles.year}>{GAME_YEAR}</span>
+          </span>
+        </Link>
+      </li>
     </ul>
   )
 }

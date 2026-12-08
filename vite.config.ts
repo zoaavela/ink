@@ -14,8 +14,11 @@ function inkImages(): Plugin {
         if (!match) return next()
         void (async () => {
           const { projects } = await server.ssrLoadModule('/src/data/projects.ts')
+          const { gameTexture } = await server.ssrLoadModule('/src/data/game.ts')
           const { DUOS } = await server.ssrLoadModule('/src/lib/ink/palettes.ts')
-          const project = projects.find((p: { slug: string }) => p.slug === match[1])
+          const project = [...projects, gameTexture].find(
+            (p: { slug: string }) => p.slug === match[1],
+          )
           if (!project) return next()
           const url = pathToFileURL(resolve('scripts/ink-images.mjs')).href
           const { inkWebp } = await import(url)
